@@ -3,4 +3,5 @@ export const appRoutesConstants = {
   myWork: "/my-work",
   aboutContact: "/about-contact",
    pachoo: "/projects/pachoo",
+   projectDetails: "/pachoo",
 };

@@ -9,7 +9,8 @@ import {
   zioun,
   marbleGalaxy
 } from "../../assets/projectPage";
-import {pachoo, brevio, linxed, fullteam, ludo ,slate} from "../../assets/projects/projectPage";
+import { brevio, linxed, fullteam, ludo ,slate} from "../../assets/projects/projectPage";
+import { pachoo } from "../../assets/projects/pachoo";
 
 import { point } from "../../assets";
 import { BtnV1 } from "../../components/common";

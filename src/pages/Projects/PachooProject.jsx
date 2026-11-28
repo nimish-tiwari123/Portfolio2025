@@ -2,7 +2,7 @@
 import "./PachooProject.css";
 import { Container, Row, Col, Button } from "react-bootstrap";
 import { FaGooglePlay, FaApple } from "react-icons/fa";
-import { pachooSplash, pachooLogo, customerAppMockup, restaurantAppMockup, deliveryAppMockup, admin, designSystem} from "../../assets/projects/index.js";
+import { pachooSplash, pachooLogo, customerAppMockup, restaurantAppMockup, deliveryAppMockup, admin,} from "../../assets/projects/index.js";
 
 // Reusable App Store Buttons
 const AppStores = ({ playStoreUrl, appStoreUrl }) => (
@@ -455,49 +455,6 @@ const PachooProject = () => {
       </section>
 
 
-
-      {/* ================= DESIGN SYSTEM ================= */}
-
-      <section className="pachoo-design-system py-5">
-        <Container className="py-lg-5">
-
-          <Row className="align-items-end mb-5">
-            <Col lg={7}>
-              <span className="pachoo-label">
-                05 — DESIGN SYSTEM & VISUAL IDENTITY
-              </span>
-
-              <h2 className="display-4 fw-bold mt-3">
-                Building a Consistent <br />
-                Visual Language.
-              </h2>
-            </Col>
-
-            <Col lg={5}>
-              <p className="text-secondary lh-lg mb-0">
-                A unified design system was created to maintain
-                visual consistency across all four platforms,
-                with reusable components, typography, colors
-                and interface elements.
-              </p>
-            </Col>
-          </Row>
-
-          {/* Complete Design System Image */}
-          <div className="design-system-image rounded-4 overflow-hidden">
-            <img
-              src={designSystem}
-              alt="Pachoo complete design system showing colors, typography and UI components"
-              className="img-fluid w-100 d-block"
-            />
-          </div>
-
-          <p className="text-secondary text-center mt-3 small">
-            Pachoo — Design System & Visual Guidelines
-          </p>
-
-        </Container>
-      </section>
 
 
 
