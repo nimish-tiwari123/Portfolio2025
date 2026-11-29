@@ -12,6 +12,7 @@ import {
 import { brevio, linxed, fullteam, ludo ,slate} from "../../assets/projects/projectPage";
 import { pachoo } from "../../assets/projects/pachoo";
 
+
 import { point } from "../../assets";
 import { BtnV1 } from "../../components/common";
 import "./style.css";
@@ -23,7 +24,7 @@ const Projects = () => {
   description:
     "Pachoo is a hyperlocal food delivery platform connecting customers, restaurants, and delivery partners across 180+ villages through a simple and convenient digital experience.",
   image: pachoo,
-  link: "YOUR_PACHOO_FIGMA_LINK",
+  link: "/pachoo",
   type: "pdf",
 },
     {
@@ -32,7 +33,7 @@ const Projects = () => {
       description:
         "Brevio is a storytelling platform that empowers creators and audiences through reels, short films, series, and educational content with community support and donations.",
       image: brevio,
-      link: "https://www.figma.com/proto/hHlE82fUJyNg5Ar1ziLkzk/Brevio-Project?node-id=1-3&t=E8HWrUxwnTB9TsKC-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1",
+      link: "/brevio",
       type: "pdf",
     },
    
@@ -183,10 +184,10 @@ const Projects = () => {
                     className="d-flex justify-content-md-end justify-content-start align-items-center"
                   >
                     {project.link ? (
-                      <BtnV1
-                        label="View Project"
-                        onClick={() => window.open(project.link, "_blank")}
-                      />
+                     <BtnV1
+  label="View Project"
+  onClick={() => window.location.href = project.link}
+/>
                     ) : (
                       <span className="text-muted fw-medium fs-5">
                         🚧 In Progress

@@ -1,0 +1,15 @@
+.primary-brevio-color{
+  color: #4C2BEE;
+}
+.design-approach-bg{
+  background-color: #e3e0f308;
+}
+.brevio-border{
+  border: 1px solid #4c2bee24;
+  background-color: #4c2bee08;
+}
+.showcase-image{
+  max-height: 400px;
+  object-fit: cover;
+  object-position: center;
+}

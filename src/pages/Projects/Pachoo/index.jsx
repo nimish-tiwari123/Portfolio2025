@@ -391,14 +391,14 @@ function Pachoo({ data = project }) {
               lg={6}
               xs={12}
               className={`order-1 ${
-                index % 2 !== 0 ? "order-lg-1" : "order-lg-2"
+                index % 2 !== 0 ? "order-lg-1 " : "order-lg-2"
               }`}
             >
               <Image
                 src={item.src}
                 alt={item.alt || `Project screen ${index + 1}`}
                 fluid
-                className="w-100"
+                className="w-100 bg-faint-img rounded-4"
               />
             </Col>
 
@@ -407,7 +407,7 @@ function Pachoo({ data = project }) {
               lg={6}
               xs={12}
               className={`order-2 ${
-                index % 2 !== 0 ? "order-lg-2" : "order-lg-1"
+                index % 2 !== 0 ? "order-lg-2 ps-lg-5 " : "order-lg-1"
               }`}
             >
                <p className="primary-pachoo-color fs-6">
