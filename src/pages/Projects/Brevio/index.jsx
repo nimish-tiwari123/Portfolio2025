@@ -7,7 +7,7 @@ import {
   Row,
 } from "react-bootstrap";
 import { point } from "../../../assets";
-import { brevioSplash,streaming, educationalReels, shortFilms, myList,reel, dashboard, profile, scroll, streamingExperience, web } from "../../../assets/projects/brevio";
+import { brevioSplash, streaming, educationalReels, shortFilms, myList, reel, dashboard, profile, scroll, streamingExperience, web } from "../../../assets/projects/brevio";
 import "./style.css";
 import { BtnV2 } from "../../../components/common";
 
@@ -15,7 +15,7 @@ const project = {
   title: "Brevio",
   category: "App & Web Design",
   year: "2025",
-caseStudyLink: "https://www.figma.com/proto/hHlE82fUJyNg5Ar1ziLkzk/Brevio-Project?node-id=1-3&t=wMEe9dIatnzBpeKC-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&hide-ui=1",
+  caseStudyLink: "https://www.figma.com/proto/hHlE82fUJyNg5Ar1ziLkzk/Brevio-Project?node-id=1-3&t=wMEe9dIatnzBpeKC-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&hide-ui=1",
   description:
     "A digital storytelling platform bringing reels, films, series, educational content and meaningful community experiences together.",
 
@@ -47,39 +47,39 @@ caseStudyLink: "https://www.figma.com/proto/hHlE82fUJyNg5Ar1ziLkzk/Brevio-Projec
   ],
 
   contentTypes: [
-  {
-    number: "01",
-    title: "Short Films",
-    description:
-      "Explore captivating short films that bring stories, creativity and emotions together in an immersive viewing experience.",
-    image:
-      shortFilms,
-  },
-  {
-    number: "02",
-    title: "Educational Reels",
-    description:
-      "Discover bite-sized educational content that makes learning new ideas, skills and knowledge engaging and accessible.",
-    image:
-      educationalReels,
-  },
-  {
-    number: "03",
-    title: "Streaming",
-    description:
-      "Enjoy a curated streaming experience featuring diverse content, stories and entertainment in one place.",
-    image:
-      streaming,
-  },
-  {
-    number: "04",
-    title: "Community Stories",
-    description:
-      "Connect with stories that inspire people, encourage community engagement and support meaningful initiatives.",
-    image:
-      myList,
-  },
-],
+    {
+      number: "01",
+      title: "Short Films",
+      description:
+        "Explore captivating short films that bring stories, creativity and emotions together in an immersive viewing experience.",
+      image:
+        shortFilms,
+    },
+    {
+      number: "02",
+      title: "Educational Reels",
+      description:
+        "Discover bite-sized educational content that makes learning new ideas, skills and knowledge engaging and accessible.",
+      image:
+        educationalReels,
+    },
+    {
+      number: "03",
+      title: "Streaming",
+      description:
+        "Enjoy a curated streaming experience featuring diverse content, stories and entertainment in one place.",
+      image:
+        streaming,
+    },
+    {
+      number: "04",
+      title: "Community Stories",
+      description:
+        "Connect with stories that inspire people, encourage community engagement and support meaningful initiatives.",
+      image:
+        myList,
+    },
+  ],
 
   principles: [
     {
@@ -108,116 +108,116 @@ caseStudyLink: "https://www.figma.com/proto/hHlE82fUJyNg5Ar1ziLkzk/Brevio-Projec
     },
   ],
 
-gallery: [
-  {
-    category: "Content Discovery",
-    title: "Explore content your way.",
-    description:
-      "Discover reels, films and content across multiple categories in one place.",
-    image:
-      reel,
-  },
-  {
-    category: "Reels",
-    title: "Stories in every scroll.",
-    description:
-      "A seamless short-form viewing experience built for quick discovery and engaging content.",
-    image:
-      scroll,
-  },
-  {
-    category: "Streaming & Channels",
-    title: "Watch. Explore. Follow.",
-    description:
-      "Stream content, explore channels and discover stories from creators you enjoy.",
-    image:
-      streamingExperience,
-  },
-  {
-    category: "Profile & My List",
-    title: "Your content. Your space.",
-    description:
-      "Manage your profile and save content to revisit whenever you want.",
-    image:
-      profile,
-  },
-  {
-    category: "Web Experience",
-    title: "Brevio beyond mobile.",
-    description:
-      "Bringing the content discovery and viewing experience to a seamless web interface.",
-    image:
-      web,
-  },
-  {
-    category: "Admin Dashboard",
-    title: "Control behind the content.",
-    description:
-      "A centralized admin experience for managing content and platform operations.",
-    image:
-      dashboard,
-  },
-],
+  gallery: [
+    {
+      category: "Content Discovery",
+      title: "Explore content your way.",
+      description:
+        "Discover reels, films and content across multiple categories in one place.",
+      image:
+        reel,
+    },
+    {
+      category: "Reels",
+      title: "Stories in every scroll.",
+      description:
+        "A seamless short-form viewing experience built for quick discovery and engaging content.",
+      image:
+        scroll,
+    },
+    {
+      category: "Streaming & Channels",
+      title: "Watch. Explore. Follow.",
+      description:
+        "Stream content, explore channels and discover stories from creators you enjoy.",
+      image:
+        streamingExperience,
+    },
+    {
+      category: "Profile & My List",
+      title: "Your content. Your space.",
+      description:
+        "Manage your profile and save content to revisit whenever you want.",
+      image:
+        profile,
+    },
+    {
+      category: "Web Experience",
+      title: "Brevio beyond mobile.",
+      description:
+        "Bringing the content discovery and viewing experience to a seamless web interface.",
+      image:
+        web,
+    },
+    {
+      category: "Admin Dashboard",
+      title: "Control behind the content.",
+      description:
+        "A centralized admin experience for managing content and platform operations.",
+      image:
+        dashboard,
+    },
+  ],
 };
 
 function Brevio({ data = project }) {
   return (
     <main className="text-dark brevio-project">
 
-     {/* 01 — Hero */}
-<section className="py-5">
-  <Container>
+      {/* 01 — Hero */}
+      <section className="py-5">
+        <Container>
 
-    <Row className="align-items-end gy-4 mb-4">
-      <Col lg={8}>
+          <Row className="align-items-end gy-4 mb-4">
+            <Col lg={8}>
 
-        <div className="availability-badge d-inline-flex align-items-center gap-2 mb-3 mb-md-4 fw-semibold">
-          <img src={point} alt="Available" />
-          <span>Digital Content Platform</span>
-        </div>
+              <div className="availability-badge d-inline-flex align-items-center gap-2 mb-3 mb-md-4 fw-semibold">
+                <img src={point} alt="Available" />
+                <span>Digital Content Platform</span>
+              </div>
 
-        <h1 className="display-3 fw-bold mb-3">
-          {data.title}
-        </h1>
+              <h1 className="display-3 fw-bold mb-3">
+                {data.title}
+              </h1>
 
-        <p
-          className="fs-5 text-secondary mb-4"
-          style={{ maxWidth: 720 }}
-        >
-          {data.description}
-        </p>
-  <BtnV2
-  label="View Full Case Study"
-  onClick={() => window.open(data.caseStudyLink, "_blank")}
-/>
-      
+              <p
+                className="fs-5 text-secondary mb-4"
+                style={{ maxWidth: 720 }}
+              >
+                {data.description}
+              </p>
+              <BtnV2
+                label="View Full Case Study"
+                onClick={() => window.open(data.caseStudyLink, "_blank")}
+              />
 
-      </Col>
 
-      <Col lg={4} className="text-lg-end">
-        <span className="text-secondary small">
-          PROJECT YEAR
-        </span>
+            </Col>
 
-        <div className="fw-semibold">
-          {data.year}
-        </div>
-      </Col>
-    </Row>
+            <Col lg={4} className="text-lg-end">
+              <span className="text-secondary small">
+                PROJECT YEAR
+              </span>
 
-    <Image
-      src={data.heroImage}
-      alt={`${data.title} project preview`}
-      fluid
-      className="w-100 rounded-4"
-      style={{
-        maxHeight: 650,
-        objectFit: "cover",
-      }}
-    />
+              <div className="fw-semibold">
+                {data.year}
+              </div>
+            </Col>
+          </Row>
 
-  </Container>
-</section>
+          <Image
+            src={data.heroImage}
+            alt={`${data.title} project preview`}
+            fluid
+            className="w-100 rounded-4"
+            style={{
+              maxHeight: 650,
+              objectFit: "cover",
+            }}
+          />
+
+        </Container>
+      </section>
 
       {/* 01 — Overview */}
       <section className="py-5">
@@ -374,10 +374,10 @@ function Brevio({ data = project }) {
           <Row className="gy-4 mb-5">
 
             <Col lg={4}>
-            <p className="primary-brevio-color fs-5">
+              <p className="primary-brevio-color fs-5">
                 {"{"} <span className="custom-grey">04 / Design Approach</span> {"}"}
               </p>
-            
+
 
               <h2 className="fw-bold mt-3">
                 Designed around the content.
@@ -429,18 +429,18 @@ function Brevio({ data = project }) {
       </section>
 
 
-    {/* 05 — My Contribution */}
+      {/* 05 — My Contribution */}
       <section className="py-5 bg-custom-dark">
         <Container className="py-lg-4">
 
           <Row className="gy-4">
 
             <Col lg={4}>
-  <p className="primary-brevio-color fs-5">
+              <p className="primary-brevio-color fs-5">
                 {"{"} <span className="text-light">05 / My Contribution</span> {"}"}
               </p>
-             
-                           <h2 className="text-light fw-medium">What I worked on</h2>
+
+              <h2 className="text-light fw-medium">What I worked on</h2>
 
 
             </Col>
@@ -458,7 +458,7 @@ function Brevio({ data = project }) {
                         0{index + 1}
                       </span>
 
-                                           <span className=" text-light">{item}</span>
+                      <span className=" text-light">{item}</span>
 
 
                     </div>
@@ -480,10 +480,10 @@ function Brevio({ data = project }) {
       {data.gallery?.length > 0 && (
         <section className="py-5">
           <Container className="py-lg-4">
-   <p className="primary-brevio-color fs-5">
-                {"{"} <span className="custom-grey"> 06 / Visual Showcase</span> {"}"}
-              </p>
-           
+            <p className="primary-brevio-color fs-5">
+              {"{"} <span className="custom-grey"> 06 / Visual Showcase</span> {"}"}
+            </p>
+
 
             <h2 className="fw-bold mb-5">
               The experience in detail.
@@ -499,23 +499,22 @@ function Brevio({ data = project }) {
 
                   {/* Showcase Image */}
 
-                 <Col
-  lg={6}
-  xs={12}
-  className={`order-1 ${
-    index % 2 !== 0
-      ? "order-lg-1"
-      : "order-lg-2"
-  }`}
->
-  <Image
-    src={item.image}
-    alt={item.title}
-    fluid
-    className="w-100 rounded-4 showcase-image"
-  
-  />
-</Col>
+                  <Col
+                    lg={6}
+                    xs={12}
+                    className={`order-1 ${index % 2 !== 0
+                        ? "order-lg-1"
+                        : "order-lg-2"
+                      }`}
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fluid
+                      className="w-100 rounded-4 showcase-image"
+
+                    />
+                  </Col>
 
 
                   {/* Showcase Description */}
@@ -524,14 +523,14 @@ function Brevio({ data = project }) {
                     lg={6}
                     xs={12}
                     className={`order-2 ${index % 2 !== 0
-                        ? "order-lg-2 ps-lg-5"
-                        : "order-lg-1"
+                      ? "order-lg-2 ps-lg-5"
+                      : "order-lg-1"
                       }`}
                   >
- <p className="primary-brevio-color fs-6">
-                {"{"} <span className="custom-grey"> {item.category}</span> {"}"}
-              </p>
-                    
+                    <p className="primary-brevio-color fs-6">
+                      {"{"} <span className="custom-grey"> {item.category}</span> {"}"}
+                    </p>
+
 
                     <h3 className="fw-bold mt-3 mb-3">
                       {item.title}
@@ -561,7 +560,7 @@ function Brevio({ data = project }) {
 
 
 
-      
+
 
     </main>
   );

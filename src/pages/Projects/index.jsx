@@ -43,7 +43,7 @@ const Projects = () => {
   description:
     "A connected educational platform that helps families track student performance, monitor learning progress, and stay engaged through insights and seamless collaboration.",
   image: linxed,
-  link: "YOUR_FIGMA_LINK",
+  link: "education-management-platform",
   type: "url",
 },
 {

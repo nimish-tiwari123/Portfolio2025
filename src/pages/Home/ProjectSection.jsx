@@ -53,7 +53,7 @@ const ProjectSection = () => {
               xs={12}
               md={6}
               className="border-custom-bottom border-custom-start pt-5 project-card"
-              onClick={() => handleOpenProject("https://play.google.com/store/apps/details?id=com.pachoo&hl=en_IN")}
+              onClick={() => handleOpenProject("/pachoo")}
             >
               <div className="px-md-5">
                 <p className="custom-primary ms-md-4 mb-2">
@@ -81,7 +81,7 @@ const ProjectSection = () => {
               className="border-custom-bottom pt-5 project-card"
               onClick={() =>
                 handleOpenProject(
-                  "https://www.figma.com/proto/hHlE82fUJyNg5Ar1ziLkzk/Brevio-Project?node-id=1-3&t=E8HWrUxwnTB9TsKC-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1"
+                  "/brevio"
                 )
               }
             >
@@ -113,7 +113,7 @@ const ProjectSection = () => {
               xs={12}
               md={4}
               className="pt-5 project-card"
-              onClick={() => handleOpenProject("https://www.figma.com/proto/AgDyPyyj1cifIrYS6i2ekx/Delivery-Partner-App?node-id=1-3&t=Vqj9Lvkh3chNAc1Q-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&hide-ui=1")}
+              onClick={() => handleOpenProject("education-management-platform")}
             >
               <div className="px-md-5">
                 <p className="custom-primary ms-md-2 mb-2">

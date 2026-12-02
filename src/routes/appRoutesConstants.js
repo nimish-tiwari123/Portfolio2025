@@ -4,4 +4,5 @@ export const appRoutesConstants = {
   aboutContact: "/about-contact",
    pachoo: "/pachoo",
    brevio: "/brevio",
+  linxed: "/education-management-platform",
 };
