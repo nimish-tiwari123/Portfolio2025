@@ -9,7 +9,8 @@ import {
   zioun,
   marbleGalaxy
 } from "../../assets/projectPage";
-import { brevio, linxed, fullteam, ludo ,slate} from "../../assets/projects/projectPage";
+import { brevio, linxed, ludo ,slate} from "../../assets/projects/projectPage";
+import {fullteam} from "../../assets/projects/ftact";
 import { pachoo } from "../../assets/projects/pachoo";
 
 
@@ -52,7 +53,7 @@ const Projects = () => {
   description:
     "A smart football management platform that helps coaches and teams plan match strategies, assign player roles, track live matches, and analyze team performance through real-time insights.",
   image: fullteam,
-  link: "YOUR_FIGMA_LINK",
+  link: "/ft-sports",
   type: "url",
 },
 {

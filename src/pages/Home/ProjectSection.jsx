@@ -1,7 +1,8 @@
 import { Container, Row, Col } from "react-bootstrap";
 import { BtnV2 } from "../../components/common";
 import "./style.css";
-import { brevio, pachooMockup, linxed, fullteam } from "../../assets/projects";
+import { brevio, pachooMockup, linxed } from "../../assets/projects";
+import { fullteam } from "../../assets/projects/ftact";
 import { useNavigate } from "react-router-dom";
 
 const ProjectSection = () => {
@@ -138,7 +139,7 @@ const ProjectSection = () => {
               xs={12}
               md={4}
               className="border-custom-start pt-5 project-card"
-              onClick={() => handleOpenProject("https://www.figma.com/proto/Ux7BnDAwDkhl2NN140QY8m/Music-Website?node-id=4-1329&t=SOMSNHAoOOvKAc7F-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&hide-ui=1")}
+              onClick={() => handleOpenProject("/ft-sports")}
             >
               <div className="px-md-5">
                 <p className="custom-primary ms-md-2 mb-2">

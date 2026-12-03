@@ -32,7 +32,7 @@ const project = {
     role: ["UI/UX Design", "Product Design"],
     tools: ["Figma"],
     timeline: "3 months",
-    projectType: "Confidential Client Project",
+    projectType: "Confidential Client Project (Hong Kong client)",
 
     responsibilities: [
         { title: "User Experience Design", icon: FiTarget },

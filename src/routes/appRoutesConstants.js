@@ -5,4 +5,5 @@ export const appRoutesConstants = {
    pachoo: "/pachoo",
    brevio: "/brevio",
   linxed: "/education-management-platform",
+  ftact: "/ft-sports",
 };
