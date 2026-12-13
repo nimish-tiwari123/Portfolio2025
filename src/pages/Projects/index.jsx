@@ -1,13 +1,10 @@
 import { Container, Row, Col } from "react-bootstrap";
 import {
   awns,
-  awnsManagement,
   balaji,
-  grociahub,
   music,
   grocery,
   zioun,
-  marbleGalaxy
 } from "../../assets/projectPage";
 import { brevio, linxed, ludo ,slate} from "../../assets/projects/projectPage";
 import {fullteam} from "../../assets/projects/ftact";
@@ -62,7 +59,7 @@ const Projects = () => {
   description:
     "A seamless sports facility booking platform that helps users discover nearby venues, explore available sports facilities, check time slots, and book courts with an easy and convenient experience.",
   image: slate,
-  link: "YOUR_FIGMA_LINK",
+  link: "/facility-sports",
   type: "url",
 },
 {
@@ -71,7 +68,7 @@ const Projects = () => {
   description:
     "An interactive multiplayer Ludo platform that allows players to connect, compete, and enjoy real-time games with friends through engaging gameplay, multiple features, and a seamless gaming experience.",
   image: ludo,
-  link: "YOUR_FIGMA_LINK",
+  link: "/ludo",
   type: "url",
 },
     {
@@ -83,15 +80,7 @@ const Projects = () => {
       link: "https://www.figma.com/proto/xL98aRS4OZqAkmuQaDbExO/Zioun-Project-Preview?node-id=1-3&t=5WaoacgIRLFN1phj-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&hide-ui=1",
       type: "url",
     },
-    {
-      category: "Web Design",
-      title: "GrociaHub Grocery Platform",
-      description:
-        "GrociaHub is a grocery management platform with an intuitive user website and powerful admin panel, simplifying shopping, tracking, and operations.",
-      image: grociahub,
-      link: "https://www.figma.com/design/Z85FNRtJNBe1AObu2sYyyC/GrociaHub?node-id=0-1&p=f&t=Yr2yTvPSCBNILi6k-0",
-      type: "url",
-    },
+
     {
       category: "Web Design",
       title: "Groova Music Website",
@@ -101,15 +90,7 @@ const Projects = () => {
       link: "https://www.figma.com/proto/Ux7BnDAwDkhl2NN140QY8m/Music-Website?node-id=4-1329&t=SOMSNHAoOOvKAc7F-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&hide-ui=1",
       type: "url",
     },
-    {
-      category: "App Design",
-      title: "AWNS Management System",
-      description:
-        "AWNS Management System simplifies employee management with task tracking, attendance, performance, and collaboration for interns, employees, and admins.",
-      image: awnsManagement,
-      link: "https://www.figma.com/design/sCj9wFDYhHJUdx2rAUqM3q/AWNS-Management-System--Copy-?node-id=0-1&p=f&t=7xPVQkfyy8ny8nkD-0",
-      type: "pdf",
-    },
+  
     {
       category: "Frontend Development",
       title: "AWNS Portfolio Website",
@@ -128,15 +109,7 @@ const Projects = () => {
       link: "https://www.balajihardwarektg.com/",
       type: "url",
     },
-    {
-      category: "Web Design",
-      title: "Marble Galaxy Website",
-      description:
-        "Marble Galaxy is a website designed in Figma where users can explore marble & granite products while the admin manages items, categories, and more.",
-      image: marbleGalaxy,
-      link: "https://www.figma.com/design/HSFnwLK18NcbTkktcPZqTa/Marbel-galaxy?node-id=0-1&p=f&t=H7InvG7UcZCwa31l-0",
-      type: "url",
-    },
+   
     {
       category: "App Design",
       title: "GrooSphere Grocery App",

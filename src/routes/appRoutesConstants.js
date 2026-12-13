@@ -6,4 +6,6 @@ export const appRoutesConstants = {
    brevio: "/brevio",
   linxed: "/education-management-platform",
   ftact: "/ft-sports",
+  slate: "/facility-sports",
+  ludo: "/ludo",
 };

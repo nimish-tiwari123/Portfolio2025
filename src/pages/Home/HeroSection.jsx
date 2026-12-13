@@ -5,7 +5,7 @@ import { point } from "../../assets";
 import { BtnV2 } from "../../components/common";
 import "./hero.css";
 import { useNavigate } from "react-router-dom";
-
+import resume from "../../assets/Nimish_Tiwari_Resume.pdf";
 const HeroSection = () => {
   const navigate = useNavigate();
 
@@ -26,7 +26,12 @@ const HeroSection = () => {
             I’m Nimish, a UI/UX & Graphic Designer focused on creating intuitive digital products, thoughtful visual identities, and clear, engaging experiences. I’m also exploring motion and video to expand how I bring ideas to life.  </p>
 
           <div className="d-flex flex-column flex-md-row justify-content-center align-items-center gap-0 gap-md-3">
-            <button className="bg-dark text-white border-0 rounded-pill px-4 download-btn mt-4">Download Resume</button>
+           <button
+  onClick={() => window.open(resume, "_blank")}
+  className="bg-dark text-white border-0 rounded-pill px-4 download-btn mt-4"
+>
+  Download Resume
+</button>
 
             <BtnV2
               label="View My Work"
