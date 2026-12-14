@@ -18,6 +18,7 @@ import "./style.css";
 const Projects = () => {
   const projectData = [
     {
+      
       category: "Web & App Design",
       title: "Brevio Storytelling Platform",
       description:
