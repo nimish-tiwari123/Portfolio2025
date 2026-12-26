@@ -9,7 +9,7 @@ import {
 import { point } from "../../../assets";
 import { brevioSplash, streaming, educationalReels, shortFilms, myList, reel, dashboard, profile, scroll, streamingExperience, web } from "../../../assets/projects/brevio";
 import "./style.css";
-import { BtnV2 } from "../../../components/common";
+import { PrimaryCTA } from "../../../components/common";
 
 const project = {
   title: "Brevio",
@@ -186,8 +186,9 @@ function Brevio({ data = project }) {
               >
                 {data.description}
               </p>
-              <BtnV2
+              <PrimaryCTA
                 label="View Full Case Study"
+                className="mt-3 mt-md-4"
                 onClick={() => window.open(data.caseStudyLink, "_blank")}
               />
 

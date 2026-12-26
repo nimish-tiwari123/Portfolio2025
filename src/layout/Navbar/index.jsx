@@ -1,135 +1,38 @@
-import { useState } from "react";
-import { Navbar, Nav, Container, Offcanvas } from "react-bootstrap";
-import { BtnV1 } from "../../components/common";
-import { logoDark as logo } from "../../assets";
-import { menu } from "../../assets/icons";
+import { useEffect, useRef } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { PrimaryCTA } from "../../components/common";
+import resume from "../../assets/Nimish_Tiwari_Resume.pdf";
 import "./style.css";
-import { NavLink, useNavigate } from "react-router-dom";
 
-const PortfolioNavbar = () => {
-  const navigate = useNavigate();
-  const [show, setShow] = useState(false);
+export default function PortfolioNavbar() {
+  const nav = useRef(null);
 
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
+  useEffect(() => {
+    const element = nav.current;
+    const updateGlass = () => element.toggleAttribute("data-scrolled", window.scrollY > 12);
 
- 
+    updateGlass();
+    window.addEventListener("scroll", updateGlass, { passive: true });
+    return () => window.removeEventListener("scroll", updateGlass);
+  }, []);
 
   return (
-    <>
-      <Navbar expand="lg" className="py-3 border-bottom">
-        <Container>
-          {/* Logo */}
-          <Navbar.Brand href="/" className="d-flex align-items-center">
-            <img
-              src={logo}
-              alt="logo"
-              width="150"
-              className="d-inline-block align-top me-2"
-            />
-          </Navbar.Brand>
-
-          {/* Custom Toggle Button */}
-          <div className="d-lg-none" onClick={show ? handleClose : handleShow}>
-            <div className="menu-box rounded-circle shadow-sm d-flex justify-content-center align-items-center bg-white">
-              <img src={menu} alt="Menu" />
-            </div>
-          </div>
-
-          {/* Normal desktop nav */}
-          <div className="d-none d-lg-flex justify-content-center w-100">
-          <Nav className="mx-auto">
-  <NavLink
-    to="/my-work"
-    className={({ isActive }) =>
-      `fw-medium mx-3 nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    My Work
-  </NavLink>
-  <NavLink
-    to="/about-contact"
-    className={({ isActive }) =>
-      `fw-medium mx-3 nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    About & Contact
-  </NavLink>
-</Nav>
-
-
-            {/* Right Side Email + Button */}
-            <div className="d-flex align-items-center">
-              <div className="pe-3">
-                <span className="text-muted opacity-75">Email : </span>
-                <a
-                  href="mailto:nimish.tiwari0704@gmail.com"
-                  className="text-decoration-none text-dark"
-                >
-                  nimish.tiwari0704@gmail.com
-                </a>
-              </div>
-              <BtnV1 label="Contact Me" onClick={()=>navigate("/about-contact")} />
-            </div>
-          </div>
-        </Container>
-      </Navbar>
-
-      {/* Offcanvas for small screens */}
-      <Offcanvas
-        show={show}
-        onHide={handleClose}
-        placement="top"
-        className="h-offcanvas pb-5 "
-      >
-        <Offcanvas.Header closeButton>
-          <Offcanvas.Title>
-               <Navbar.Brand href="/" className="d-flex align-items-center">
-          <img src={logo} alt="logo" width="100" />
-          </Navbar.Brand>
-          </Offcanvas.Title>
-        </Offcanvas.Header>
-        <Offcanvas.Body>
-         <Nav className="flex-column text-center">
-  <NavLink
-    to="/my-work"
-    className={({ isActive }) =>
-      `fw-medium my-2 text-dark nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    My Work
-  </NavLink>
-  <NavLink
-    to="/about-contact"
-    className={({ isActive }) =>
-      `fw-medium my-2 text-dark nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    About & Contact
-  </NavLink>
-</Nav>
-
-
-          <div className="text-center mt-5">
-            <div className="mb-3">
-              <span className="text-muted opacity-75">Email : </span>
-              <a
-                href="mailto:nimish.tiwari0704@gmail.com"
-                className="text-decoration-none text-dark"
-              >
-                nimish.tiwari0704@gmail.com
-              </a>
-            </div>
-            <BtnV1 label="Contact Me" onClick={()=>navigate("/about-contact")} />
-          </div>
-        </Offcanvas.Body>
-      </Offcanvas>
-    </>
+    <nav ref={nav} className="portfolio-nav" aria-label="Main">
+      <Link to="/" className="portfolio-nav__brand">Nimish Tiwari</Link>
+      <div className="portfolio-nav__links">
+        <NavLink to="/about-contact">About</NavLink>
+        <NavLink to="/my-work">Works</NavLink>
+        <Link to="/#ai-workflow">My AI Workflow</Link>
+        <Link to="/#contact">Contact</Link>
+      </div>
+      <PrimaryCTA
+        label="Download Resume"
+        href={resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        compact
+        arrow
+      />
+    </nav>
   );
-};
-
-export default PortfolioNavbar;
+}

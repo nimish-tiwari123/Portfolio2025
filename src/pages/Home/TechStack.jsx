@@ -51,7 +51,7 @@ const techItems = [
 
 const TechStack = () => {
   return (
-    <section className="py-5 bg-light techstack-section">
+    <section id="ai-workflow" className="py-5 bg-light techstack-section">
       <Container>
         <Row className="align-items-center py-md-5">
 

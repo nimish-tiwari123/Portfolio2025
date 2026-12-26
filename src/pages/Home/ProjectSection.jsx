@@ -1,5 +1,5 @@
 import { Container, Row, Col } from "react-bootstrap";
-import { BtnV2 } from "../../components/common";
+import { PrimaryCTA } from "../../components/common";
 import "./style.css";
 import { brevio, pachooMockup, linxed } from "../../assets/projects";
 import { fullteam } from "../../assets/projects/ftact";
@@ -36,7 +36,7 @@ const ProjectSection = () => {
               </h1>
 
               <div className="mt-3 d-md-none">
-                <BtnV2
+                <PrimaryCTA
                   label="View All Projects"
                   onClick={() => navigate("/my-work")}
                 />
@@ -168,7 +168,7 @@ Football Strategy & Analytics            </h2>
                 className="action-card d-md-flex justify-content-center align-items-center w-100 h-100 d-none"
                 onClick={() => navigate("/my-work")}
               >
-                <BtnV2 label="View All Projects" />
+                <PrimaryCTA label="View All Projects" />
               </div>
             </Col>
           </Row>

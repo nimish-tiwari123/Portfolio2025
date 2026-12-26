@@ -29,7 +29,7 @@ const Home = () => {
     "Sports & Recreation"
   ];
   return (
-    <div>
+    <div id="home">
       <HeroSection />
       <InfiniteMarquee items={stats} speed={45} gap={56} />
       <ProjectSection />
@@ -37,7 +37,7 @@ const Home = () => {
       <InfiniteMarquee items={stats2} speed={45} gap={56} />
       <ProjectGallery/>
       <StatsSection />
-      <ContactSection/>
+      <div id="contact"><ContactSection /></div>
       <InfiniteMarquee items={stats} speed={45} gap={56} />
 
     </div>

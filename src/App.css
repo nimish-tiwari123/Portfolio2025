@@ -1,52 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap");
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/hairline.otf") format("opentype");
-  font-weight: 100;
-}
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/thin.otf") format("opentype");
-  font-weight: 200;
-}
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/light.otf") format("opentype");
-  font-weight: 300;
-}
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/book.otf") format("opentype");
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/medium.otf") format("opentype");
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/bold.otf") format("opentype");
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/extraBold.otf") format("opentype");
-  font-weight: 800;
-}
-
-@font-face {
-  font-family: "PortfolioFont";
-  src: url("./assets/fonts/black.otf") format("opentype");
-  font-weight: 900;
-}
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 
 :root {
   --primary: #8cff2e;
@@ -54,7 +6,7 @@
   --grey: #666;
 }
 * {
-  font-family: "PortfolioFont", sans-serif;
+  font-family: "Outfit", sans-serif;
   color: var(--dark);
 }
 body {

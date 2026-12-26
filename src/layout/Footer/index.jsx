@@ -2,7 +2,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import { cursor, footerhero, logoLight, myImg, point } from "../../assets";
 import { arrow } from "../../assets/icons";
 import "./style.css";
-import { BtnV2 } from "../../components/common";
+import { PrimaryCTA } from "../../components/common";
 import { useNavigate } from "react-router-dom";
 
 const Footer = () => {
@@ -45,7 +45,7 @@ const Footer = () => {
                 Let’s make an impact
               </div>
               <div className=" mt-3">
-                <BtnV2
+                <PrimaryCTA
                   label="Contact Me"
                   onClick={() => navigate("/about-contact")}
                 />

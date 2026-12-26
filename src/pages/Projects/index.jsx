@@ -12,7 +12,7 @@ import { pachoo } from "../../assets/projects/pachoo";
 
 
 import { point } from "../../assets";
-import { BtnV1 } from "../../components/common";
+import { PrimaryCTA } from "../../components/common";
 import "./style.css";
 const Projects = () => {
   const projectData = [
@@ -158,7 +158,7 @@ const Projects = () => {
                     className="d-flex justify-content-md-end justify-content-start align-items-center"
                   >
                     {project.link ? (
-                     <BtnV1
+                     <PrimaryCTA
   label="View Project"
   onClick={() => window.location.href = project.link}
 />

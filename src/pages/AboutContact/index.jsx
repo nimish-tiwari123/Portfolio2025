@@ -1,7 +1,7 @@
 import { Container, Row, Col, Form } from "react-bootstrap";
 import { cursor, hero } from "../../assets";
 import { call, email } from "../../assets/icons";
-import { BtnV1 } from "../../components/common";
+import { PrimaryCTA } from "../../components/common";
 import { Formik } from "formik";
 import * as Yup from "yup";
 
@@ -143,7 +143,7 @@ const AboutContact = () => {
                     </Form.Group>
 
                     {/* Submit Button */}
-                    <BtnV1 label="Send Message" pad="px-5 py-3" type="submit" />
+                    <PrimaryCTA label="Send Message" type="submit" />
                   </Form>
                 )}
               </Formik>

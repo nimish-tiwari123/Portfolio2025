@@ -1,5 +1,5 @@
 import { Container } from "react-bootstrap";
-import { BtnV2 } from "../../components/common";
+import { PrimaryCTA } from "../../components/common";
 import Marquee from "react-fast-marquee";
 import {
   awns,
@@ -65,7 +65,7 @@ const ProjectGallery = () => {
 
         {/* Right Button */}
         <div className="mt-3">
-          <BtnV2
+          <PrimaryCTA
             label="View All Projects"
             onClick={() => navigate("/my-work")}
           />
