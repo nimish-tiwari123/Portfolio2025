@@ -24,7 +24,7 @@ const PortfolioNavbar = () => {
             <img
               src={logo}
               alt="logo"
-              width="120"
+              width="150"
               className="d-inline-block align-top me-2"
             />
           </Navbar.Brand>

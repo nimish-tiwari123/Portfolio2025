@@ -9,7 +9,7 @@ const statsData = [
     variant: "success-card",
   },
   {
-    value: "2+",
+    value: "2.5+",
     label: "Experience",
     sub: "Years",
     variant: "dark-card",
