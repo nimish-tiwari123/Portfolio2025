@@ -6,17 +6,18 @@ export default function PrimaryCTA({
   to,
   href,
   arrow = false,
-  compact = false,
+  icon: Icon,
   className = "",
   type = "button",
   ...props
 }) {
-  const classes = ["primary-cta", compact && "primary-cta--compact", className]
+  const classes = ["primary-cta", className]
     .filter(Boolean)
     .join(" ");
 
   const content = (
     <>
+      {Icon && <Icon className="primary-cta__icon" aria-hidden="true" />}
       <span className="primary-cta__label">
         <span className="primary-cta__text">
           {label}

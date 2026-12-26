@@ -30,7 +30,6 @@ export default function PortfolioNavbar() {
         href={resume}
         target="_blank"
         rel="noopener noreferrer"
-        compact
         arrow
       />
     </nav>

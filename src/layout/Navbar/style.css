@@ -77,12 +77,6 @@
     gap: 8px;
     font-size: 13px;
   }
-
-  .portfolio-nav .primary-cta.primary-cta {
-    font-size: 12px;
-    min-height: 36px;
-    padding-inline: 11px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

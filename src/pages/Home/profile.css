@@ -1,0 +1,228 @@
+.profile-section {
+  --profile-lime: #8cff2e;
+  padding: clamp(32px, 5vw, 88px) var(--portfolio-edge, 5vw);
+  background: #0a0a0a;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 26px);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(20px, 2.4vw, 40px);
+  min-height: clamp(340px, 30vw, 480px);
+  border-radius: clamp(22px, 2.4vw, 38px);
+  background: #151515;
+  color: #f5f5f5;
+}
+
+.profile-card * { color: inherit; }
+.profile-card p { margin: 0; }
+.profile-card h2,
+.profile-card h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.profile-card h2 { font-size: clamp(2.1rem, 3.5vw, 4rem); }
+.profile-card h3 { font-size: clamp(1.5rem, 2.25vw, 2.5rem); }
+.profile-card p { line-height: 1.42; }
+.profile-light { background: #f5f5f5; color: #171717; }
+.profile-intro,
+.profile-workflow { grid-column: span 2; }
+
+.profile-intro {
+  justify-content: center;
+  background: radial-gradient(ellipse at 85% 32%, #d8ff9c, transparent 57%),
+    linear-gradient(135deg, #b7ff78, #70df18 68%, #4d9b0e);
+  color: #101a09;
+}
+
+.profile-intro-copy {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  width: 57%;
+}
+
+.profile-role { font-size: clamp(1rem, 1.45vw, 1.4rem); font-weight: 600; }
+.profile-badge {
+  padding: 6px 11px;
+  border: 1px solid #101a0940;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.profile-portrait {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 55%;
+  height: 96%;
+  object-fit: contain;
+  object-position: right bottom;
+  mask-image: linear-gradient(90deg, transparent, black 22%);
+}
+
+.profile-card .primary-cta { margin-top: 6px; }
+
+.profile-card .profile-case-link.primary-cta {
+  justify-content: start;
+  gap: 8px;
+  min-height: auto;
+  margin-top: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-align: left;
+}
+
+.profile-case-link .primary-cta__text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.profile-case-link .primary-cta__label { overflow: visible; }
+.profile-case-link .primary-cta__repeat { display: none; }
+
+.profile-card .profile-case-link.primary-cta:hover,
+.profile-card .profile-case-link.primary-cta:active {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  transform: none;
+}
+
+.profile-card .profile-case-link:hover .primary-cta__text { transform: none; }
+
+.profile-process::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -100px;
+  right: -85px;
+  width: 230px;
+  aspect-ratio: 1;
+  border-radius: 76px;
+  background: #8cff2e40;
+  box-shadow: 0 0 0 23px #8cff2e30, 0 0 0 46px #8cff2e21, 0 0 0 69px #8cff2e14;
+}
+
+.profile-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+}
+
+.profile-list li { display: flex; align-items: start; gap: 8px; line-height: 1.3; }
+.profile-list svg { flex: 0 0 19px; height: 19px; padding: 3px; border-radius: 50%; background: var(--profile-lime); }
+.profile-experience { justify-content: space-between; gap: 20px; }
+.profile-emblem { width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: var(--profile-lime); }
+.profile-experience h3,
+.profile-impact h3 { font-size: clamp(1.12rem, 1.5vw, 1.5rem); letter-spacing: -.02em; }
+.profile-metric { display: block; font-size: clamp(2.3rem, 3.6vw, 3.8rem); letter-spacing: -.055em; }
+.profile-experience .profile-list { border-top: 1px solid #17171729; padding-top: 14px; margin-top: 16px; }
+
+.profile-impact,
+.profile-code { justify-content: end; gap: 8px; }
+.profile-impact img {
+  display: block;
+  width: calc(100% + 24px);
+  height: clamp(100px, 12vw, 185px);
+  margin: -12px -12px auto;
+  object-fit: contain;
+}
+
+.profile-impact .profile-project-count {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #17171729;
+  font-size: .875rem;
+}
+
+.profile-code-art {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: min(74%, 180px);
+  aspect-ratio: 1.35;
+  margin: 12px 0 auto;
+  border: 1px solid #8cff2e52;
+  border-radius: 26px;
+  transform: rotate(-13deg);
+  background: linear-gradient(140deg, #35462a, #161b14);
+  color: var(--profile-lime);
+  box-shadow: 10px 12px 0 #0a0a0a;
+}
+
+.profile-code-art svg { width: 45%; height: auto; }
+.profile-subtitle { color: var(--profile-lime); font-weight: 600; }
+.profile-workflow {
+  justify-content: end;
+  min-height: clamp(380px, 33vw, 500px);
+  padding-top: clamp(145px, 16vw, 245px);
+  background: #050505;
+}
+
+.profile-workflow::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: min(73%, 590px);
+  aspect-ratio: 1550 / 1014;
+  background: url("../../assets/neon-glass-publish.png") top right / contain no-repeat;
+  opacity: .5;
+  mix-blend-mode: screen;
+  mask-image:
+    linear-gradient(to right, transparent, #000 44%),
+    linear-gradient(to bottom, #000 30%, #0009 59%, transparent 88%);
+  mask-composite: intersect;
+}
+
+.profile-workflow-copy { display: grid; justify-items: start; gap: 10px; max-width: 460px; }
+.profile-workflow .primary-cta { background: var(--profile-lime); color: #152209; }
+
+@media (max-width: 1050px) {
+  .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-card { min-height: 300px; }
+  .profile-workflow { min-height: 380px; padding-top: clamp(140px, 28vw, 240px); }
+  .profile-intro { min-height: 360px; }
+  .profile-impact img { height: 145px; }
+}
+
+@media (max-width: 600px) {
+  .profile-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-intro, .profile-workflow { grid-column: auto; }
+  .profile-intro { min-height: 330px; }
+  .profile-intro-copy { width: min(68%, 270px); }
+  .profile-portrait { width: 50%; }
+  .profile-process, .profile-experience { min-height: 245px; }
+}
+
+@media (max-width: 380px) {
+  .profile-intro-copy { width: 74%; }
+  .profile-card { padding-inline: 16px; }
+}

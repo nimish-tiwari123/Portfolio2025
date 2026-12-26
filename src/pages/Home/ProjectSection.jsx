@@ -1,180 +1,81 @@
-import { Container, Row, Col } from "react-bootstrap";
+﻿import { useEffect, useRef } from "react";
 import { PrimaryCTA } from "../../components/common";
-import "./style.css";
 import { brevio, pachooMockup, linxed } from "../../assets/projects";
 import { fullteam } from "../../assets/projects/ftact";
-import { useNavigate } from "react-router-dom";
+import { appRoutesConstants } from "../../routes/appRoutesConstants";
+import FeaturedProjectCard from "./FeaturedProjectCard";
+import "./style.css";
+
+const featuredProjects = [
+  {
+    title: "Pachoo Ecosystem (Food Delivery App)",
+    year: "2025–26",
+    image: pachooMockup,
+    path: appRoutesConstants.pachoo,
+  },
+  {
+    title: "Brevio Storytelling Platform",
+    year: "2025",
+    image: brevio,
+    path: appRoutesConstants.brevio,
+  },
+  {
+    title: "Family Engagement Platform",
+    year: "2026",
+    image: linxed,
+    path: appRoutesConstants.linxed,
+  },
+  {
+    title: "Football Strategy & Analytics",
+    year: "2025",
+    image: fullteam,
+    path: appRoutesConstants.ftact,
+  },
+];
 
 const ProjectSection = () => {
-  const navigate = useNavigate();
+  const sectionRef = useRef(null);
 
-  // Function to open project in a new tab
-  const handleOpenProject = (url) => {
-    window.open(url, "_blank");
-  };
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("featured-projects-revealed");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.16 });
+
+    for (const element of sectionRef.current.querySelectorAll("[data-project-reveal]")) {
+      observer.observe(element);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <>
-      <div className="bg-custom-dark project-section py-5">
-        <Container className="mt-md-5">
-          <Row>
-            <Col
-              xs={12}
-              md={4}
-              className="mt-md-5 position-relative order-1 order-md-2 text-center"
-            ></Col>
+    <section
+      ref={sectionRef}
+      className="featured-projects"
+      aria-labelledby="featured-projects-heading"
+    >
+      <header className="featured-projects-header" data-project-reveal>
+        <p>My Projects</p>
+        <h2 id="featured-projects-heading">My Latest Projects</h2>
+      </header>
 
-            {/* Text Column */}
-            <Col xs={12} md={7} className="order-2 order-md-1 mt-5 mt-md-0 ">
-              <p className="custom-primary fs-5">
-                {"{"} <span className="text-light">My Work</span> {"}"}
-              </p>
-
-              <h1 className="text-light fw-medium">
-                Each project isn’t just a task - it’s a chance to learn, grow,
-                and evolve.
-              </h1>
-
-              <div className="mt-3 d-md-none">
-                <PrimaryCTA
-                  label="View All Projects"
-                  onClick={() => navigate("/my-work")}
-                />
-              </div>
-            </Col>
-          </Row>
-        </Container>
+      <div className="featured-projects-grid">
+        {featuredProjects.map((project) => (
+          <FeaturedProjectCard key={project.path} {...project} data-project-reveal />
+        ))}
       </div>
 
-      {/* Project Cards */}
-      <div className="bg-custom-dark">
-        <Container fluid>
-          <Row className="border-custom-top">
-            <Col
-              xs={12}
-              md={6}
-              className="border-custom-bottom border-custom-start pt-5 project-card"
-              onClick={() => handleOpenProject("/pachoo")}
-            >
-              <div className="px-md-5">
-                <p className="custom-primary ms-md-4 mb-2">
-                  {"{"} <span className="text-light">Mobile & Web Design</span> {"}"}
-                </p>
-
-                <h2 className="fs-3 fw-semibold text-light ms-md-4">
-                  Pachoo Ecosystem (Food Delivery App)
-                </h2>
-
-                <p className="text-light opacity-50 ms-md-4 mt-2">
-                  UI/UX Design 
-                </p>
-              </div>
-
-              <img
-                src={pachooMockup}
-                alt="Pachoo Customer App Project"
-                className="w-100 mt-4 px-md-4 pb-4 project-image"
-              />
-            </Col>
-            <Col
-              xs={12}
-              md={6}
-              className="border-custom-bottom pt-5 project-card"
-              onClick={() =>
-                handleOpenProject(
-                  "/brevio"
-                )
-              }
-            >
-              <div className="px-md-5">
-                <p className="custom-primary ms-md-4 mb-2">
-                  {"{"} <span className="text-light">Web & App Design</span>{" "}
-                  {"}"}
-                </p>
-
-                <h2 className="fs-3 fw-semibold text-light ms-md-4">
-                  Brevio Storytelling Platform
-                </h2>
-                <p className="text-light opacity-50 ms-md-4 mt-2 ">
-                  UI/UX Design
-                </p>
-              </div>
-              <img
-                src={brevio}
-                alt="Brevio Project"
-                className="w-100 mt-4 px-md-4 pb-4 project-image"
-              />
-            </Col>
-
-            
-          </Row>
-
-          <Row>
-            <Col
-              xs={12}
-              md={4}
-              className="pt-5 project-card"
-              onClick={() => handleOpenProject("education-management-platform")}
-            >
-              <div className="px-md-5">
-                <p className="custom-primary ms-md-2 mb-2">
-                  {"{"} <span className="text-light">App & Web Design</span> {"}"}
-                </p>
-
-                <h2 className="fs-3 fw-semibold text-light ms-md-2">
-                  Family Engagement Platform
-                </h2>
-                <p className="text-light opacity-50 ms-md-2 mt-2 ">
-                  UI/UX Design
-                </p>
-              </div>
-              <img
-                src={linxed}
-                alt="Family Engagement Platform Project"
-                className="w-100 mt-4 px-md-4 pb-4 project-image"
-              />
-            </Col>
-
-            <Col
-              xs={12}
-              md={4}
-              className="border-custom-start pt-5 project-card"
-              onClick={() => handleOpenProject("/ft-sports")}
-            >
-              <div className="px-md-5">
-                <p className="custom-primary ms-md-2 mb-2">
-                  {"{"} <span className="text-light">App Design</span> {"}"}
-                </p>
-
-                <h2 className="fs-3 fw-semibold text-light ms-md-2">
-Football Strategy & Analytics            </h2>
-                <p className="text-light opacity-50 ms-md-2 mt-2 ">
-                  UI/UX Design
-                </p>
-              </div>
-              <img
-                src={fullteam}
-                alt="FullTeam Project"
-                className="w-100 mt-4 px-md-4 pb-0 pb-md-4 project-image"
-              />
-            </Col>
-
-            <Col
-              xs={12}
-              md={4}
-              className="border-custom-start project-action-card"
-            >
-              <div
-                className="action-card d-md-flex justify-content-center align-items-center w-100 h-100 d-none"
-                onClick={() => navigate("/my-work")}
-              >
-                <PrimaryCTA label="View All Projects" />
-              </div>
-            </Col>
-          </Row>
-        </Container>
+      <div className="featured-projects-footer" data-project-reveal>
+        <PrimaryCTA label="View All Projects" to={appRoutesConstants.myWork} arrow />
       </div>
-    </>
+    </section>
   );
 };
 

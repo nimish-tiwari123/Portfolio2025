@@ -1,6 +1,5 @@
 import {
   Badge,
-  Button,
   Card,
   Col,
   Container,
@@ -10,6 +9,7 @@ import {
 import { pachooSplash, customerAppMockup, restaurantAppMockup, deliveryAppMockup, admin} from "../../../assets/projects/index.js";
 import { discovery, restaurant, tracking, customerShowcase, restaurantShowcase, dpShowcase} from "../../../assets/projects/pachoo";
 import { point } from "../../../assets";
+import { PrimaryCTA } from "../../../components/common";
 
 import { FaGooglePlay, FaApple } from "react-icons/fa";
 import "./style.css";
@@ -90,29 +90,23 @@ const project = {
 const AppStores = ({ playStoreUrl, appStoreUrl }) => (
   <div className="d-flex flex-wrap gap-2 mt-4">
     {playStoreUrl && (
-      <Button
-        variant="dark"
+      <PrimaryCTA
+        label="Google Play"
+        icon={FaGooglePlay}
         href={playStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="store-btn rounded-pill px-4 py-2 d-flex align-items-center gap-2"
-      >
-        <FaGooglePlay className="store-icon" />
-        Google Play
-      </Button>
+      />
     )}
 
     {appStoreUrl && (
-      <Button
-        variant="dark"
+      <PrimaryCTA
+        label="App Store"
+        icon={FaApple}
         href={appStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="store-btn rounded-pill px-4 py-2 d-flex align-items-center gap-2"
-      >
-        <FaApple className="store-icon" />
-        App Store
-      </Button>
+      />
     )}
   </div>
 );

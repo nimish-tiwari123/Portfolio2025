@@ -60,7 +60,6 @@
 .hero-bio { width: min(28vw, 420px); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.48; }
 .hero-bio p { margin: 0 0 14px; }
 .work-reveal { padding-top: 8px; }
-.work-reveal .primary-cta.primary-cta { padding-inline: 20px; font-size: 15px; }
 
 @keyframes hero-in { from { opacity: 0; transform: translateY(var(--offset, 14px)); } }
 @keyframes hero-pulse { from { box-shadow: 0 0 0 0 #22b86845; } to { box-shadow: 0 0 0 8px #22b86800; } }
