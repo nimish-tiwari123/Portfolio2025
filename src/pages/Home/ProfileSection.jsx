@@ -1,6 +1,6 @@
 import { FiCheck, FiCode, FiLayers } from "react-icons/fi";
 import { PrimaryCTA } from "../../components/common";
-import portrait from "../../assets/nimish-tablet-portrait.png";
+import portrait from "../../assets/nimish-portrait.png";
 import pachooMockup from "../../assets/projects/pachoo/customerAppMockup.png";
 import { appRoutesConstants } from "../../routes/appRoutesConstants";
 import "./profile.css";
@@ -21,7 +21,7 @@ export default function ProfileSection() {
             <p><strong>Designing with purpose. Building with understanding.</strong></p>
             <PrimaryCTA label="Explore My Work" to={appRoutesConstants.myWork} arrow />
           </div>
-          <img className="profile-portrait" src={portrait} alt="Nimish Tiwari holding a tablet" loading="lazy" />
+          <img className="profile-portrait" src={portrait} alt="Nimish Tiwari" loading="lazy" />
         </article>
 
         <article className="profile-card profile-light profile-process">
@@ -69,7 +69,7 @@ export default function ProfileSection() {
           <div className="profile-workflow-copy">
             <h3>Thoughtful design.<br />Smarter workflows.</h3>
             <p>I use AI to explore ideas, accelerate repetitive tasks and experiment with possibilities while keeping usability and design thinking at the center.</p>
-            <PrimaryCTA label="Explore My AI Workflow" to="/#ai-workflow" arrow />
+            <PrimaryCTA label="Explore My AI Workflow" to={appRoutesConstants.aiWorkflow} arrow />
           </div>
         </article>
       </div>

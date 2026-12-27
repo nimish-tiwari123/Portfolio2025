@@ -55,7 +55,7 @@ const InfiniteMarquee = ({
         style={{ marginRight: `${gap}px` }}
       >
         <img src={starDesign} alt="star" className="inf-marquee-bullet" />
-        <span className="inf-marquee-text fs-4">
+        <span className="inf-marquee-text typography-small-heading">
           <span className="custom-primary">{highlightPart?.trim()} /</span>{" "}
           <span className="text-white">{normalPart?.trim()}</span>
         </span>
@@ -71,7 +71,7 @@ const InfiniteMarquee = ({
       style={{ marginRight: `${gap}px` }}
     >
       <img src={starDesign} alt="star" className="inf-marquee-bullet" />
-      <span className="inf-marquee-text fs-4 text-white">{text}</span>
+      <span className="inf-marquee-text typography-small-heading text-white">{text}</span>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useLayoutEffect, useRef } from "react";
 import { appRoutesConstants } from "./appRoutesConstants.js";
-import { Home, Projects, AboutContact, Pachoo, Brevio,Linxed, Ftact,Slate, Ludo } from "../pages/index.js";
+import { Home, Projects, AboutContact, Contact, Pachoo, Brevio, Linxed, Ftact, Slate, Ludo, AIWorkflow } from "../pages/index.js";
 import { Footer, Navbar } from "../layout/index.js";
 
 const ScrollToTop = () => {
@@ -35,6 +35,8 @@ const AppRoutes = () => {
       <Routes>
         <Route path={appRoutesConstants.home} element={<Home />} />
         <Route path={appRoutesConstants.myWork} element={<Projects />} />
+        <Route path={appRoutesConstants.aiWorkflow} element={<AIWorkflow />} />
+        <Route path={appRoutesConstants.contact} element={<Contact />} />
         <Route
           path={appRoutesConstants.aboutContact}
           element={<AboutContact />}

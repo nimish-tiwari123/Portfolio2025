@@ -30,53 +30,43 @@
 .profile-card h2,
 .profile-card h3 {
   margin: 0;
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -.045em;
 }
-
-.profile-card h2 { font-size: clamp(2.1rem, 3.5vw, 4rem); }
-.profile-card h3 { font-size: clamp(1.5rem, 2.25vw, 2.5rem); }
-.profile-card p { line-height: 1.42; }
 .profile-light { background: #f5f5f5; color: #171717; }
 .profile-intro,
 .profile-workflow { grid-column: span 2; }
 
+.profile-intro,
+.profile-process,
+.profile-experience { min-height: clamp(310px, 26vw, 420px); }
+
 .profile-intro {
   justify-content: center;
-  background: radial-gradient(ellipse at 85% 32%, #d8ff9c, transparent 57%),
-    linear-gradient(135deg, #b7ff78, #70df18 68%, #4d9b0e);
+  background: var(--profile-gradient);
   color: #101a09;
+}
+
+.profile-portrait {
+  position: absolute;
+  inset: auto 0 0 auto;
+  z-index: -1;
+  width: 53%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  mask-image: linear-gradient(to right, transparent, black 17%);
 }
 
 .profile-intro-copy {
   display: grid;
   justify-items: start;
   gap: 12px;
-  position: relative;
-  z-index: 1;
   width: 57%;
 }
-
-.profile-role { font-size: clamp(1rem, 1.45vw, 1.4rem); font-weight: 600; }
 .profile-badge {
   padding: 6px 11px;
   border: 1px solid #101a0940;
   border-radius: 999px;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .07em;
   text-transform: uppercase;
-}
-
-.profile-portrait {
-  position: absolute;
-  inset: auto 0 0 auto;
-  width: 55%;
-  height: 96%;
-  object-fit: contain;
-  object-position: right bottom;
-  mask-image: linear-gradient(90deg, transparent, black 22%);
 }
 
 .profile-card .primary-cta { margin-top: 6px; }
@@ -91,9 +81,6 @@
   background: transparent;
   box-shadow: none;
   color: inherit;
-  font-size: .875rem;
-  font-weight: 600;
-  letter-spacing: normal;
   text-align: left;
 }
 
@@ -136,13 +123,11 @@
   list-style: none;
 }
 
-.profile-list li { display: flex; align-items: start; gap: 8px; line-height: 1.3; }
+.profile-list li { display: flex; align-items: start; gap: 8px; }
 .profile-list svg { flex: 0 0 19px; height: 19px; padding: 3px; border-radius: 50%; background: var(--profile-lime); }
 .profile-experience { justify-content: space-between; gap: 20px; }
 .profile-emblem { width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: var(--profile-lime); }
-.profile-experience h3,
-.profile-impact h3 { font-size: clamp(1.12rem, 1.5vw, 1.5rem); letter-spacing: -.02em; }
-.profile-metric { display: block; font-size: clamp(2.3rem, 3.6vw, 3.8rem); letter-spacing: -.055em; }
+.profile-metric { display: block; }
 .profile-experience .profile-list { border-top: 1px solid #17171729; padding-top: 14px; margin-top: 16px; }
 
 .profile-impact,
@@ -159,7 +144,6 @@
   margin-top: 4px;
   padding-top: 10px;
   border-top: 1px solid #17171729;
-  font-size: .875rem;
 }
 
 .profile-code-art {
@@ -178,7 +162,7 @@
 }
 
 .profile-code-art svg { width: 45%; height: auto; }
-.profile-subtitle { color: var(--profile-lime); font-weight: 600; }
+.profile-subtitle { color: var(--profile-lime); }
 .profile-workflow {
   justify-content: end;
   min-height: clamp(380px, 33vw, 500px);
@@ -209,20 +193,19 @@
   .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-card { min-height: 300px; }
   .profile-workflow { min-height: 380px; padding-top: clamp(140px, 28vw, 240px); }
-  .profile-intro { min-height: 360px; }
+  .profile-intro { min-height: 320px; }
   .profile-impact img { height: 145px; }
 }
 
 @media (max-width: 600px) {
   .profile-grid { grid-template-columns: minmax(0, 1fr); }
   .profile-intro, .profile-workflow { grid-column: auto; }
-  .profile-intro { min-height: 330px; }
-  .profile-intro-copy { width: min(68%, 270px); }
-  .profile-portrait { width: 50%; }
-  .profile-process, .profile-experience { min-height: 245px; }
+  .profile-intro { min-height: 300px; }
+  .profile-intro-copy { width: 100%; }
+  .profile-portrait { display: none; }
+  .profile-process, .profile-experience { min-height: 225px; }
 }
 
 @media (max-width: 380px) {
-  .profile-intro-copy { width: 74%; }
   .profile-card { padding-inline: 16px; }
 }

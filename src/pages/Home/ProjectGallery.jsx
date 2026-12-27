@@ -52,15 +52,15 @@ const ProjectGallery = () => {
       <Container className="mt-md-5 d-flex flex-column flex-md-row justify-content-between align-items-start">
         {/* Left Content */}
         <div className="mt-3">
-          <p className="custom-primary fs-5">
+          <p className="custom-primary typography-eyebrow">
             {"{"} <span className="text-light">My Project Gallery</span> {"}"}
           </p>
 
-          <h1 className="heading-hero text-light fw-normal">
+          <h2 className="text-light">
             A Visual Tour of My Work
             <br />
             and Ideas
-          </h1>
+          </h2>
         </div>
 
         {/* Right Button */}

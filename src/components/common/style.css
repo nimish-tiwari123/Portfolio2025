@@ -11,10 +11,8 @@
   border: 0;
   border-radius: 16px;
   background: #111;
-  color: #fff;
+  color: var(--text-inverse);
   box-shadow: 0 15px 26px -5px #0005, 0 3px 6px #0002, inset 0 1px #fff1;
-  font: 500 14px / 1.2 Outfit, sans-serif;
-  letter-spacing: -.03em;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -78,8 +76,8 @@
   transition-duration: .22s;
 }
 
-.primary-cta:disabled {
-  opacity: .55;
+.primary-cta.primary-cta:disabled {
+  color: var(--text-inverse-muted);
   cursor: default;
 }
 

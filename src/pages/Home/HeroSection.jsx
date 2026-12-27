@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PrimaryCTA } from "../../components/common";
 import portrait from "../../assets/nimish-portrait.png";
+import resume from "../../assets/Nimish_Tiwari_Resume.pdf";
 import "./hero.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -59,7 +60,7 @@ export default function HeroSection() {
       <div className="hero-copy hero-bio">
         <p>I'm a UI/UX designer with 2.5+ years of experience designing digital products across SaaS, healthcare, food delivery and consumer applications.</p>
         <p>With a background in frontend development, I think beyond how a product looks — focusing on how it works, feels and solves real problems.</p>
-        <div className="work-reveal"><PrimaryCTA label="Explore My Work" to="/my-work" arrow /></div>
+        <div className="work-reveal"><PrimaryCTA label="Download Resume" href={resume} download arrow /></div>
       </div>
     </section>
   );

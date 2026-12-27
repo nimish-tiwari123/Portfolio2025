@@ -11,10 +11,10 @@ const ContactSection = () => {
       <Container className="py-md-5">
         {/* Section Title */}
         <div className="mb-5">
-          <p className="d-flex  gap-2 fs-5 text-secondary">
+          <p className="d-flex  gap-2 typography-eyebrow typography-muted">
             <img src={point} alt="design" /> Contact Me
           </p>
-          <h1 className="heading-hero fw-normal ">Always open to connect</h1>
+          <h2>Always open to connect</h2>
         </div>
 
         {/* Contact Cards */}
@@ -23,7 +23,7 @@ const ContactSection = () => {
           <Col xs={12} md={4}>
             <Card className="contact-card h-100 shadow-sm border-0 rounded-4 p-3" onClick={() => window.open("https://www.linkedin.com/in/nimish-tiwari-542146274/", "_blank")}>
               <Card.Body>
-                <p className="fw-medium fs-4">Linkedin</p>
+                <p className="typography-card-heading">Linkedin</p>
                 <div className="d-flex justify-content-end mt-4">
                   <div className="contact-icon rounded-circle">
                     <img src={linkedin} alt="Linkedin" />
@@ -37,7 +37,7 @@ const ContactSection = () => {
           <Col xs={12} md={4}>
             <Card className="contact-card h-100 shadow-sm border-0 rounded-4 p-3" onClick={() => window.open("https://www.behance.net/nimishtiwari2", "_blank")}>
               <Card.Body>
-                <p className="fw-medium fs-4">Behance</p>
+                <p className="typography-card-heading">Behance</p>
                 <div className="d-flex justify-content-end mt-4">
                   <div className="contact-icon rounded-circle">
                     <img src={behance} alt="Behance" />
@@ -54,7 +54,7 @@ const ContactSection = () => {
               onClick={() => navigate("/about-contact")}
             >
               <Card.Body>
-                <p className="fw-medium fs-4">Get in touch</p>
+                <p className="typography-card-heading">Get in touch</p>
                 <div className="d-flex justify-content-end mt-4">
                   <div className="contact-icon rounded-circle">
                     <img src={akararrow} alt="arrow" />

@@ -1,3 +1,4 @@
+import ProjectBackLink from "../ProjectBackLink";
 import { Card, Col, Container, Row, Image } from "react-bootstrap";
 import {
   allSports, facility, myBooking, reviewBooking, home, slots
@@ -264,6 +265,7 @@ function Slate({ data = project }) {
       {/* 01 — Hero */}
       <section className="py-5">
         <Container>
+          <ProjectBackLink />
           <Row className="align-items-end gy-4 mb-4">
             <Col lg={8}>
               <div className="d-inline-flex align-items-center gap-2 bg-secondary-subtle rounded-pill px-3 py-2 small mb-3">
@@ -271,10 +273,10 @@ function Slate({ data = project }) {
                 Sports Discovery & Booking
               </div>
 
-              <h1 className="display-3 fw-bold mb-3">{data.title}</h1>
+              <h1 className="mb-3">{data.title}</h1>
 
               <p
-                className="fs-5 text-secondary mb-0"
+                className="text-secondary mb-0 typography-hero-description"
                 style={{ maxWidth: 760 }}
               >
                 {data.description}
@@ -283,7 +285,7 @@ function Slate({ data = project }) {
 
             <Col lg={4} className="text-lg-end">
               <span className="text-secondary small">PROJECT YEAR</span>
-              <div className="fw-semibold">{data.year}</div>
+              <div className="typography-emphasis">{data.year}</div>
             </Col>
           </Row>
 
@@ -305,15 +307,15 @@ function Slate({ data = project }) {
         <Container className="py-lg-4">
           <Row className="gy-4 mb-5">
             <Col lg={4}>
-              <p className="primary-ftact-color fs-5">
+              <p className="primary-ftact-color typography-eyebrow">
                 {"{"} <span className="custom-grey">01 / Project Overview</span>{" "}
                 {"}"}
               </p>
-              <h2 className="fw-bold mt-3">About the app</h2>
+              <h2 className="mt-3">About the app</h2>
             </Col>
 
             <Col lg={8}>
-              <p className="fs-5 text-secondary mb-0 lh-lg">
+              <p className="text-secondary mb-0 typography-section-description">
                 {data.overview}
               </p>
             </Col>
@@ -321,10 +323,10 @@ function Slate({ data = project }) {
 
           <div className="mb-5">
             <div className="mb-4">
-              <span className="primary-ftact-color small fw-semibold">
+              <span className="primary-ftact-color typography-eyebrow">
                 THE CORE EXPERIENCE
               </span>
-              <h3 className="fw-bold mt-3 mb-2">
+              <h3 className="mt-3 mb-2">
                 Discover a facility. Book a slot. Get ready to play.
               </h3>
               <p className="text-secondary mb-0">
@@ -342,12 +344,12 @@ function Slate({ data = project }) {
                         <div className="card-icon-ft rounded-3 p-3 d-inline-flex">
                           <item.icon size={22} />
                         </div>
-                        <span className="text-secondary fw-semibold">
+                        <span className="text-secondary">
                           {item.step}
                         </span>
                       </div>
-                      <h5 className="fw-bold">{item.title}</h5>
-                      <p className="text-secondary mb-0">
+                      <h4>{item.title}</h4>
+                      <p className="text-secondary mb-0 typography-card-description">
                         {item.description}
                       </p>
                     </Card.Body>
@@ -364,15 +366,15 @@ function Slate({ data = project }) {
         <Container>
           <Row className="gy-4 mb-4">
             <Col lg={4}>
-              <p className="primary-ftact-color fs-5">
+              <p className="primary-ftact-color typography-eyebrow">
                 {"{"}{" "}
                 <span className="custom-grey">02 / Product Ecosystem</span>{" "}
                 {"}"}
               </p>
-              <h2 className="fw-bold mt-3">Two products. One ecosystem.</h2>
+              <h2 className="mt-3">Two products. One ecosystem.</h2>
             </Col>
             <Col lg={8}>
-              <p className="fs-5 text-secondary lh-lg mb-0">
+              <p className="text-secondary mb-0 typography-section-description">
                 The customer app and facility management platform serve different users but are part of
                 the same sports facility ecosystem. the app supports the
                 customer-facing discovery and booking experience. Infinity
@@ -397,8 +399,8 @@ function Slate({ data = project }) {
                           : "FACILITY MANAGEMENT PRODUCT"}
                       </span>
                     </div>
-                    <h3 className="fw-bold">{item.title}</h3>
-                    <p className="text-secondary lh-lg">
+                    <h3>{item.title}</h3>
+                    <p className="text-secondary">
                       {item.description}
                     </p>
                     <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
@@ -423,11 +425,11 @@ function Slate({ data = project }) {
       {/* 04 — Project Information */}
       <section className="py-5">
         <Container>
-          <p className="primary-ftact-color fs-5">
+          <p className="primary-ftact-color typography-eyebrow">
             {"{"} <span className="custom-grey">03 / Project Information</span>{" "}
             {"}"}
           </p>
-          <h2 className="fw-bold mb-4">Project at a glance</h2>
+          <h2 className="mb-4">Project at a glance</h2>
 
           <Row className="g-4">
             {[
@@ -441,7 +443,7 @@ function Slate({ data = project }) {
               <Col xs={6} md={4} key={label}>
                 <div className="border-top pt-3 h-100">
                   <div className="small text-secondary mb-2">{label}</div>
-                  <div className="fw-semibold">{value || "—"}</div>
+                  <div className="typography-emphasis">{value || "—"}</div>
                 </div>
               </Col>
             ))}
@@ -454,11 +456,11 @@ function Slate({ data = project }) {
         <Container>
           <Row className="gy-4 py-4">
             <Col lg={4}>
-              <p className="primary-ftact-color fs-5">
+              <p className="primary-ftact-color typography-eyebrow">
                 {"{"} <span className="text-light">04 / My Contribution</span>{" "}
                 {"}"}
               </p>
-              <h2 className="text-light fw-medium">What I worked on</h2>
+              <h2 className="text-light">What I worked on</h2>
               <p className="text-white-50 mt-3">
                 Designing a customer-focused sports booking experience through
                 clear user journeys, structured information architecture and
@@ -472,12 +474,12 @@ function Slate({ data = project }) {
                   <Col sm={6} key={item.title}>
                     <div className="ftact-border rounded-4 px-4 py-3 h-100">
                       <div className="d-flex justify-content-between mb-2">
-                        <span className="primary-ftact-color fs-5 fw-bold d-block">
+                        <span className="primary-ftact-color d-block typography-small-heading typography-emphasis">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <item.icon className="text-white-50" size={20} />
                       </div>
-                      <h6 className="text-light mb-0">{item.title}</h6>
+                      <h3 className="text-light typography-card-heading mb-0">{item.title}</h3>
                     </div>
                   </Col>
                 ))}
@@ -490,11 +492,11 @@ function Slate({ data = project }) {
       {/* 06 — Product Highlights */}
       <section className="py-5 bg-light">
         <Container>
-          <p className="primary-ftact-color fs-5">
+          <p className="primary-ftact-color typography-eyebrow">
             {"{"} <span className="custom-grey">05 / Product Features</span>{" "}
             {"}"}
           </p>
-          <h2 className="fw-bold mb-3">
+          <h2 className="mb-3">
             Everything needed for a smoother booking journey.
           </h2>
           <p className="text-secondary mb-5" style={{ maxWidth: 760 }}>
@@ -511,8 +513,8 @@ function Slate({ data = project }) {
                     <div className="card-icon-ft rounded-3 p-3 d-inline-flex mb-4">
                       <feature.icon size={22} />
                     </div>
-                    <h5 className="fw-bold mb-3">{feature.title}</h5>
-                    <p className="text-secondary mb-0 lh-lg">
+                    <h3 className="typography-card-heading mb-3">{feature.title}</h3>
+                    <p className="text-secondary mb-0 typography-card-description">
                       {feature.description}
                     </p>
                   </Card.Body>
@@ -528,14 +530,14 @@ function Slate({ data = project }) {
         <Container>
           <Row className="gy-4 mb-4">
             <Col lg={4}>
-              <p className="primary-ftact-color fs-5">
+              <p className="primary-ftact-color typography-eyebrow">
                 {"{"} <span className="custom-grey">06 / Product Value</span>{" "}
                 {"}"}
               </p>
-              <h2 className="fw-bold mt-3">Built for both sides of the game.</h2>
+              <h2 className="mt-3">Built for both sides of the game.</h2>
             </Col>
             <Col lg={8}>
-              <p className="fs-5 text-secondary lh-lg mb-0">
+              <p className="text-secondary mb-0 typography-section-description">
                 The app makes it easier for customers to find and book sports
                 facilities. Its connection with the connected management platform also gives
                 facility owners a digital way to manage the operational side
@@ -552,8 +554,8 @@ function Slate({ data = project }) {
                     <div className="card-icon-ft rounded-3 p-3 d-inline-flex mb-4">
                       <item.icon size={22} />
                     </div>
-                    <h5 className="fw-bold">{item.title}</h5>
-                    <p className="text-secondary mb-0 lh-lg">
+                    <h3 className="typography-card-heading">{item.title}</h3>
+                    <p className="text-secondary mb-0 typography-card-description">
                       {item.description}
                     </p>
                   </Card.Body>
@@ -570,11 +572,11 @@ function Slate({ data = project }) {
       {data.gallery?.length > 0 && (
         <section className="py-5">
           <Container className="py-lg-4">
-            <p className="primary-ftact-color fs-5">
+            <p className="primary-ftact-color typography-eyebrow">
               {"{"} <span className="custom-grey">07 / Visual Showcase</span>{" "}
               {"}"}
             </p>
-            <h2 className="fw-bold mb-3">A closer look at the experience.</h2>
+            <h2 className="mb-3">A closer look at the experience.</h2>
             <p className="text-secondary mb-5" style={{ maxWidth: 720 }}>
               Explore the key areas of the customer app journey. The current
               visual assets are retained from the original file and can be
@@ -606,15 +608,15 @@ function Slate({ data = project }) {
                       index % 2 !== 0 ? "order-lg-2 ps-lg-5" : "order-lg-1"
                     }`}
                   >
-                    <p className="primary-ftact-color fs-6">
+                    <p className="primary-ftact-color typography-eyebrow">
                       {"{"}{" "}
                       <span className="custom-grey">{item.category}</span>{" "}
                       {"}"}
                     </p>
-                    <h3 className="fw-bold mt-3 mb-3">{item.title}</h3>
+                    <h3 className="mt-3 mb-3">{item.title}</h3>
                     <p
                       className="text-secondary mb-0"
-                      style={{ maxWidth: 520, lineHeight: 1.8 }}
+                      style={{ maxWidth: 520 }}
                     >
                       {item.description}
                     </p>

@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+:root {
+  --font-family-primary: Outfit, system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-heading: 600;
+  --font-weight-bold: 700;
+  --font-size-h1: clamp(2rem, 1.04586rem + 3.5503vw, 2.75rem);
+  --font-size-h2: clamp(1.625rem, 1.14793rem + 1.77515vw, 2rem);
+  --font-size-h3: clamp(1.25rem, 1.01146rem + 0.88757vw, 1.4375rem);
+  --font-size-h4: clamp(1.125rem, 1.04549rem + 0.29586vw, 1.1875rem);
+  --font-size-h5: clamp(1rem, 0.92049rem + 0.29586vw, 1.0625rem);
+  --font-size-hero-description: clamp(0.9375rem, 0.85799rem + 0.29586vw, 1rem);
+  --font-size-section-description: 0.9375rem;
+  --font-size-body: clamp(0.875rem, 0.79549rem + 0.29586vw, 0.9375rem);
+  --font-size-card-description: 0.875rem;
+  --font-size-caption: 0.75rem;
+  --font-size-eyebrow: 0.6875rem;
+  --font-size-button: 0.875rem;
+  --font-size-navigation: 0.8125rem;
+  --font-size-statistic: clamp(1.75rem, 1.11391rem + 2.36686vw, 2.25rem);
+  --font-size-testimonial: clamp(1rem, 0.84098rem + 0.59172vw, 1.125rem);
+  --font-size-quote-mark: clamp(3rem, 2.68195rem + 1.18343vw, 3.25rem);
+
+  --leading-hero: 1.1;
+  --leading-section: 1.15;
+  --leading-subheading: 1.25;
+  --leading-card-heading: 1.3;
+  --leading-small-heading: 1.4;
+  --leading-description: 1.6;
+  --leading-body: 1.65;
+  --leading-card-description: 1.5;
+  --leading-caption: 1.5;
+  --leading-eyebrow: 1.4;
+  --leading-button: 1.25;
+  --leading-navigation: 1.4;
+  --leading-quote: .8;
+  --tracking-hero: -.04em;
+  --tracking-section: -.03em;
+  --tracking-subheading: -.02em;
+  --tracking-eyebrow: .08em;
+  --tracking-default: normal;
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #494949;
+  --text-muted: #666;
+  --text-accent: var(--primary);
+  --text-accent-on-light: #397800;
+  --text-inverse: #f5f5f5;
+  --text-inverse-muted: #a9ada6;
+  --text-disabled: #767676;
+  --space-eyebrow-heading: .75rem;
+  --space-heading-description: 1rem;
+  --space-card-heading-description: .5rem;
+  --space-description-action: 1.5rem;
+  --space-paragraph: 1rem;
+  --measure-description: 55ch;
+  --measure-body: 70ch;
+
+}
+
+@media (min-width: 48em) {
+  :root {
+    --font-size-h1: clamp(2.75rem, 1.625rem + 2.34375vw, 3.5rem);
+    --font-size-h2: clamp(2rem, 1.4375rem + 1.17188vw, 2.375rem);
+    --font-size-h3: clamp(1.4375rem, 1.15625rem + 0.58594vw, 1.625rem);
+    --font-size-h4: clamp(1.1875rem, 1rem + 0.39063vw, 1.3125rem);
+    --font-size-h5: clamp(1.0625rem, 0.96875rem + 0.19531vw, 1.125rem);
+    --font-size-hero-description: clamp(1rem, 0.90625rem + 0.19531vw, 1.0625rem);
+    --font-size-section-description: clamp(0.9375rem, 0.84375rem + 0.19531vw, 1rem);
+    --font-size-card-description: clamp(0.875rem, 0.78125rem + 0.19531vw, 0.9375rem);
+    --font-size-caption: clamp(0.75rem, 0.65625rem + 0.19531vw, 0.8125rem);
+    --font-size-button: clamp(0.875rem, 0.78125rem + 0.19531vw, 0.9375rem);
+    --font-size-navigation: clamp(0.8125rem, 0.71875rem + 0.19531vw, 0.875rem);
+    --font-size-statistic: clamp(2.25rem, 1.125rem + 2.34375vw, 3rem);
+    --font-size-testimonial: clamp(1.125rem, 0.9375rem + 0.39063vw, 1.25rem);
+    --font-size-quote-mark: clamp(3.25rem, 2.5rem + 1.5625vw, 3.75rem);
+  }
+}
+
+body {
+  --bs-body-font-family: var(--font-family-primary);
+  --bs-body-color: var(--text-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+}
+
+button, input, select, textarea { font-family: inherit; }
+strong, b { font-weight: var(--font-weight-bold); }
+
+h1, .typography-hero {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
+}
+
+h2, .typography-section-heading {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-section);
+  letter-spacing: var(--tracking-section);
+}
+
+h3, .typography-subheading {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-subheading);
+}
+
+h4, .typography-card-heading, .featured-project-card h3, .toolbox-service h3, .profile-card h3, .aw-exploration-copy h3, .story-project h3 {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-card-heading);
+  letter-spacing: var(--tracking-default);
+}
+
+h5, h6, .typography-small-heading, .toolbox-tools-heading, .story-collaboration {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-small-heading);
+  letter-spacing: var(--tracking-default);
+}
+
+.typography-hero-description, .hero-bio, .aw-hero-description {
+  font-size: var(--font-size-hero-description);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-description);
+  letter-spacing: var(--tracking-default);
+}
+
+.typography-section-description, .toolbox-description, .aw-heading h2 + p, .story-heading h2 + p {
+  font-size: var(--font-size-section-description);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-description);
+  letter-spacing: var(--tracking-default);
+}
+
+.typography-body, .form-control {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-default);
+}
+
+.typography-card-description, .toolbox-service p, .profile-card p, .profile-list li, .story-project-description, .aw-exploration-summary p, .aw-decision p, .aw-evaluation p {
+  font-size: var(--font-size-card-description);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-card-description);
+  letter-spacing: var(--tracking-default);
+}
+
+small, .small, figcaption, .typography-caption, .portfolio-footer__copyright, .story-project-details, .story-client, .story-stat-copy, .profile-card .profile-project-count, .toolbox-service-number, .toolbox-service-skills, .aw-tradeoff, .aw-research-labels, .featured-project-card-heading span, .hero-status, .invalid-feedback {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-caption);
+  letter-spacing: var(--tracking-default);
+}
+
+.typography-eyebrow, .portfolio-footer__links h3, .toolbox-eyebrow, .profile-badge, .hero-role, .featured-projects-header p, .aw-eyebrow, .aw-exploration-label, .aw-merge-label, .aw-number, .story-eyebrow {
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+}
+
+.typography-button, .primary-cta.primary-cta, .btn, .aw-feedback, .aw-decision button, .aw-research-row button {
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-button);
+  letter-spacing: var(--tracking-default);
+}
+
+.typography-navigation, .portfolio-nav__links, .portfolio-footer__links a, .aw-workflow-path a {
+  font-size: var(--font-size-navigation);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-navigation);
+  letter-spacing: var(--tracking-default);
+}
+
+.typography-statistic, .profile-metric {
+  font-size: var(--font-size-statistic);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
+}
+
+.typography-testimonial, .story-testimonial blockquote {
+  font-size: var(--font-size-testimonial);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-description);
+  letter-spacing: var(--tracking-subheading);
+}
+
+.story-quote-mark {
+  font-size: var(--font-size-quote-mark);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-quote);
+  letter-spacing: var(--tracking-default);
+}
+
+.portfolio-nav__brand, .profile-card .profile-role {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-small-heading);
+  letter-spacing: var(--tracking-default);
+}
+
+:where(h1, h2, h3, h4, h5, h6) { overflow-wrap: anywhere; }
+:is(h1, h2, h3, h4, h5, h6) :where(span, em, strong):not(.profile-metric) { font: inherit; letter-spacing: inherit; }
+:where(.typography-hero-description, .typography-section-description) { max-inline-size: var(--measure-description); }
+.typography-copy { max-inline-size: var(--measure-body); }
+.typography-copy p + p { margin-block-start: var(--space-paragraph); }
+.typography-eyebrow { text-transform: uppercase; margin-block-end: var(--space-eyebrow-heading); }
+.typography-secondary { color: var(--text-secondary); }
+.typography-muted { color: var(--text-muted); }
+.typography-accent { color: var(--text-accent); }
+.typography-inverse { color: var(--text-inverse); }
+.typography-emphasis { font-weight: var(--font-weight-heading); }
+.typography-card-heading + .typography-card-description { margin-block-start: var(--space-card-heading-description); }
+.typography-accent-on-light { color: var(--text-accent-on-light); }
+.typography-disabled { color: var(--text-disabled); }
+

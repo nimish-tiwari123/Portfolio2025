@@ -39,7 +39,7 @@ export default function Footer() {
           <div>
             <h3>More</h3>
             <ul>
-              <li><Link to="/#ai-workflow">My AI Workflow</Link></li>
+              <li><Link to={appRoutesConstants.aiWorkflow}>My AI Workflow</Link></li>
               <li><a href={resume} download>Download Resume</a></li>
             </ul>
           </div>
