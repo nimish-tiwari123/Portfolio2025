@@ -1,3 +1,4 @@
+import ProjectBackLink from "../ProjectBackLink";
 
 import {
   Card,
@@ -9,7 +10,7 @@ import {
 import { point } from "../../../assets";
 import { brevioSplash, streaming, educationalReels, shortFilms, myList, reel, dashboard, profile, scroll, streamingExperience, web } from "../../../assets/projects/brevio";
 import "./style.css";
-import { BtnV2 } from "../../../components/common";
+import { PrimaryCTA } from "../../../components/common";
 
 const project = {
   title: "Brevio",
@@ -167,27 +168,28 @@ function Brevio({ data = project }) {
       {/* 01 — Hero */}
       <section className="py-5">
         <Container>
-
+          <ProjectBackLink />
           <Row className="align-items-end gy-4 mb-4">
             <Col lg={8}>
 
-              <div className="availability-badge d-inline-flex align-items-center gap-2 mb-3 mb-md-4 fw-semibold">
+              <div className="availability-badge d-inline-flex align-items-center gap-2 mb-3 mb-md-4 typography-emphasis">
                 <img src={point} alt="Available" />
                 <span>Digital Content Platform</span>
               </div>
 
-              <h1 className="display-3 fw-bold mb-3">
+              <h1 className="mb-3">
                 {data.title}
               </h1>
 
               <p
-                className="fs-5 text-secondary mb-4"
+                className="text-secondary mb-4 typography-hero-description"
                 style={{ maxWidth: 720 }}
               >
                 {data.description}
               </p>
-              <BtnV2
+              <PrimaryCTA
                 label="View Full Case Study"
+                className="mt-3 mt-md-4"
                 onClick={() => window.open(data.caseStudyLink, "_blank")}
               />
 
@@ -199,7 +201,7 @@ function Brevio({ data = project }) {
                 PROJECT YEAR
               </span>
 
-              <div className="fw-semibold">
+              <div className="typography-emphasis">
                 {data.year}
               </div>
             </Col>
@@ -226,20 +228,19 @@ function Brevio({ data = project }) {
           <Row className="gy-4">
 
             <Col lg={4}>
-              <p className="primary-brevio-color fs-5">
+              <p className="primary-brevio-color typography-eyebrow">
                 {"{"} <span className="custom-grey"> 01 / Project Overview</span> {"}"}
               </p>
 
 
-              <h2 className="fw-bold mt-3">
+              <h2 className="mt-3">
                 Stories worth discovering.
               </h2>
             </Col>
 
             <Col lg={8}>
               <p
-                className="fs-5 text-secondary mb-0"
-                style={{ lineHeight: 1.9 }}
+                className="text-secondary mb-0 typography-section-description"
               >
                 {data.overview}
               </p>
@@ -254,12 +255,12 @@ function Brevio({ data = project }) {
       {/* 02 — Content Experience */}
       <section className="py-5 bg-light">
         <Container className="py-lg-4">
-          <p className="primary-brevio-color fs-5">
+          <p className="primary-brevio-color typography-eyebrow">
             {"{"} <span className="custom-grey">02 / Content Experience</span> {"}"}
           </p>
 
 
-          <h2 className="fw-bold mb-3">
+          <h2 className="mb-3">
             More than just videos.
           </h2>
 
@@ -301,11 +302,11 @@ function Brevio({ data = project }) {
                       </span>
                     </div>
 
-                    <Card.Title className="fw-bold fs-4">
+                    <Card.Title as="h3" className="typography-card-heading">
                       {item.title}
                     </Card.Title>
 
-                    <Card.Text className="text-secondary mb-0">
+                    <Card.Text className="text-secondary mb-0 typography-card-description">
                       {item.description}
                     </Card.Text>
 
@@ -324,12 +325,12 @@ function Brevio({ data = project }) {
       {/* 03 — Project Information */}
       <section className="py-5 bg-light">
         <Container className="py-lg-4">
-          <p className="primary-brevio-color fs-5">
+          <p className="primary-brevio-color typography-eyebrow">
             {"{"} <span className="custom-grey">03 / Project Information</span> {"}"}
           </p>
 
 
-          <h2 className="fw-bold mb-4">
+          <h2 className="mb-4">
             Project at a glance.
           </h2>
 
@@ -352,7 +353,7 @@ function Brevio({ data = project }) {
                     {label}
                   </div>
 
-                  <div className="fw-semibold">
+                  <div className="typography-emphasis">
                     {value || "—"}
                   </div>
 
@@ -374,20 +375,18 @@ function Brevio({ data = project }) {
           <Row className="gy-4 mb-5">
 
             <Col lg={4}>
-              <p className="primary-brevio-color fs-5">
+              <p className="primary-brevio-color typography-eyebrow">
                 {"{"} <span className="custom-grey">04 / Design Approach</span> {"}"}
               </p>
 
 
-              <h2 className="fw-bold mt-3">
+              <h2 className="mt-3">
                 Designed around the content.
               </h2>
             </Col>
 
             <Col lg={8}>
-              <p className="fs-5 text-secondary mb-0"
-                style={{ lineHeight: 1.9 }}
-              >
+              <p className="text-secondary mb-0 typography-section-description">
                 The design approach focuses on making content
                 the centre of the experience. By balancing
                 visual hierarchy, intuitive navigation and
@@ -410,11 +409,11 @@ function Brevio({ data = project }) {
                     {item.number}
                   </span>
 
-                  <h4 className="fw-bold mb-3">
+                  <h3 className="typography-card-heading mb-3">
                     {item.title}
-                  </h4>
+                  </h3>
 
-                  <p className="text-secondary mb-0">
+                  <p className="text-secondary mb-0 typography-card-description">
                     {item.description}
                   </p>
 
@@ -436,11 +435,11 @@ function Brevio({ data = project }) {
           <Row className="gy-4">
 
             <Col lg={4}>
-              <p className="primary-brevio-color fs-5">
+              <p className="primary-brevio-color typography-eyebrow">
                 {"{"} <span className="text-light">05 / My Contribution</span> {"}"}
               </p>
 
-              <h2 className="text-light fw-medium">What I worked on</h2>
+              <h2 className="text-light">What I worked on</h2>
 
 
             </Col>
@@ -454,11 +453,11 @@ function Brevio({ data = project }) {
 
                     <div className="brevio-border rounded-4 p-3 h-100">
 
-                      <span className="primary-brevio-color fs-5 fw-bold d-block mb-2">
+                      <span className="primary-brevio-color d-block mb-2 typography-small-heading typography-emphasis">
                         0{index + 1}
                       </span>
 
-                      <span className=" text-light">{item}</span>
+                      <span className="text-light">{item}</span>
 
 
                     </div>
@@ -480,12 +479,12 @@ function Brevio({ data = project }) {
       {data.gallery?.length > 0 && (
         <section className="py-5">
           <Container className="py-lg-4">
-            <p className="primary-brevio-color fs-5">
+            <p className="primary-brevio-color typography-eyebrow">
               {"{"} <span className="custom-grey"> 06 / Visual Showcase</span> {"}"}
             </p>
 
 
-            <h2 className="fw-bold mb-5">
+            <h2 className="mb-5">
               The experience in detail.
             </h2>
 
@@ -527,12 +526,12 @@ function Brevio({ data = project }) {
                       : "order-lg-1"
                       }`}
                   >
-                    <p className="primary-brevio-color fs-6">
+                    <p className="primary-brevio-color typography-eyebrow">
                       {"{"} <span className="custom-grey"> {item.category}</span> {"}"}
                     </p>
 
 
-                    <h3 className="fw-bold mt-3 mb-3">
+                    <h3 className="mt-3 mb-3">
                       {item.title}
                     </h3>
 
@@ -540,7 +539,6 @@ function Brevio({ data = project }) {
                       className="text-secondary mb-0"
                       style={{
                         maxWidth: 500,
-                        lineHeight: 1.8,
                       }}
                     >
                       {item.description}

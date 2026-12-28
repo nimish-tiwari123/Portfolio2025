@@ -9,7 +9,7 @@ const statsData = [
     variant: "success-card",
   },
   {
-    value: "2+",
+    value: "2.5+",
     label: "Experience",
     sub: "Years",
     variant: "dark-card",
@@ -31,9 +31,9 @@ const StatsSection = () => {
             <Col xs={12} sm={6} md={4} key={idx}>
               <Card className={`stat-card ${item.variant} text-center rounded-4 p-3 shadow-sm`}>
                 <Card.Body>
-                  <h2 className="stat-value fw-semibold display-5 text-start">{item.value}</h2>
-                  <p className="stat-sub text-secondary fs-5 text-end mb-0 mt-4 ">{item.sub}</p>
-                  <h5 className="stat-label fs-4 text-end ">{item.label}</h5>
+                  <p className="stat-value typography-statistic text-start">{item.value}</p>
+                  <p className="stat-sub typography-secondary typography-caption text-end mb-0 mt-4 ">{item.sub}</p>
+                  <h5 className="stat-label typography-card-heading text-end ">{item.label}</h5>
                 </Card.Body>
               </Card>
             </Col>

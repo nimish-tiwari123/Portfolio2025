@@ -1,6 +1,6 @@
+import ProjectBackLink from "../ProjectBackLink";
 import {
   Badge,
-  Button,
   Card,
   Col,
   Container,
@@ -10,6 +10,7 @@ import {
 import { pachooSplash, customerAppMockup, restaurantAppMockup, deliveryAppMockup, admin} from "../../../assets/projects/index.js";
 import { discovery, restaurant, tracking, customerShowcase, restaurantShowcase, dpShowcase} from "../../../assets/projects/pachoo";
 import { point } from "../../../assets";
+import { PrimaryCTA } from "../../../components/common";
 
 import { FaGooglePlay, FaApple } from "react-icons/fa";
 import "./style.css";
@@ -90,29 +91,23 @@ const project = {
 const AppStores = ({ playStoreUrl, appStoreUrl }) => (
   <div className="d-flex flex-wrap gap-2 mt-4">
     {playStoreUrl && (
-      <Button
-        variant="dark"
+      <PrimaryCTA
+        label="Google Play"
+        icon={FaGooglePlay}
         href={playStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="store-btn rounded-pill px-4 py-2 d-flex align-items-center gap-2"
-      >
-        <FaGooglePlay className="store-icon" />
-        Google Play
-      </Button>
+      />
     )}
 
     {appStoreUrl && (
-      <Button
-        variant="dark"
+      <PrimaryCTA
+        label="App Store"
+        icon={FaApple}
         href={appStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="store-btn rounded-pill px-4 py-2 d-flex align-items-center gap-2"
-      >
-        <FaApple className="store-icon" />
-        App Store
-      </Button>
+      />
     )}
   </div>
 );
@@ -138,13 +133,13 @@ const PlatformCard = ({
         <span className="platform-type">{type}</span>
       </div>
 
-      <h4 className="fw-bold mb-3">{title}</h4>
+      <h3 className="typography-card-heading mb-3">{title}</h3>
 
       <p className="text-secondary mb-0">{description}</p>
 
       {isAdmin ? (
         <div className="admin-count mt-4">
-          <h2 className="fw-bold mb-0 text-primary">900+</h2>
+          <p className="typography-statistic mb-0 text-primary">900+</p>
           <span>UI Screens Designed</span>
         </div>
       ) : (
@@ -211,21 +206,22 @@ function Pachoo({ data = project }) {
       {/* 01 — Hero */}
       <section className="py-5">
         <Container>
+          <ProjectBackLink />
           <Row className="align-items-end gy-4 mb-4">
             <Col lg={8}>
-            <div className="availability-badge d-inline-flex align-items-center gap-2 mb-3 mb-md-4 fw-semibold">
+            <div className="availability-badge d-inline-flex align-items-center gap-2 mb-3 mb-md-4 typography-emphasis">
             <img src={point} alt="Available" />
             <span>Live Product</span>
           </div>
               
-              <h1 className="display-3 fw-bold mb-3">{data.title}</h1>
-              <p className="fs-5 text-secondary mb-0" style={{ maxWidth: 720 }}>
+              <h1 className="mb-3">{data.title}</h1>
+              <p className="text-secondary mb-0 typography-hero-description" style={{ maxWidth: 720 }}>
                 {data.description}
               </p>
             </Col>
             <Col lg={4} className="text-lg-end">
               <span className="text-secondary small">PROJECT YEAR</span>
-              <div className="fw-semibold">{data.year}</div>
+              <div className="typography-emphasis">{data.year}</div>
             </Col>
           </Row>
 
@@ -247,17 +243,17 @@ function Pachoo({ data = project }) {
           {/* Project Overview */}
           <Row className="gy-4 mb-5">
             <Col lg={4}>
-            <p className="primary-pachoo-color fs-5">
+            <p className="primary-pachoo-color typography-eyebrow">
                 {"{"} <span className="custom-grey"> 01 / Project Overview</span> {"}"}
               </p>
              
-              <h2 className="fw-bold mt-3">
+              <h2 className="mt-3">
                 About the Project
               </h2>
             </Col>
 
             <Col lg={8}>
-              <p className="fs-5 text-secondary mb-0">
+              <p className="text-secondary mb-0 typography-section-description">
                 {data.overview}
               </p>
             </Col>
@@ -278,11 +274,11 @@ function Pachoo({ data = project }) {
       {/* 03 — Project information */}
       <section className="py-5 bg-light">
         <Container>
-           <p className="primary-pachoo-color fs-5">
+           <p className="primary-pachoo-color typography-eyebrow">
                 {"{"} <span className="custom-grey"> 02 / Project Information</span> {"}"}
               </p>
          
-          <h2 className="fw-bold mb-4">Project at a glance</h2>
+          <h2 className="mb-4">Project at a glance</h2>
           <Row className="g-4">
             {[
               ["Industry", data.industry],
@@ -295,7 +291,7 @@ function Pachoo({ data = project }) {
               <Col xs={6} md={4} key={label}>
                 <div className="border-top pt-3 h-100">
                   <div className="small text-secondary mb-2">{label}</div>
-                  <div className="fw-semibold">{value || "—"}</div>
+                  <div className="typography-emphasis">{value || "—"}</div>
                 </div>
               </Col>
             ))}
@@ -308,21 +304,21 @@ function Pachoo({ data = project }) {
         <Container>
           <Row className="gy-4 py-4">
             <Col lg={4}>
-             <p className="primary-pachoo-color fs-5">
+             <p className="primary-pachoo-color typography-eyebrow">
                 {"{"} <span className="text-light">03 / My Contribution</span> {"}"}
               </p>
              
-              <h2 className="text-light fw-medium">What I worked on</h2>
+              <h2 className="text-light">What I worked on</h2>
             </Col>
             <Col lg={8}>
               <Row className="g-3">
                 {data.responsibilities?.map((item, index) => (
                   <Col sm={6} key={item}>
                     <div className="pachoo-border rounded-4 p-3 h-100">
-                      <span className="primary-pachoo-color fs-5 fw-bold d-block mb-2">
+                      <span className="primary-pachoo-color d-block mb-2 typography-small-heading typography-emphasis">
                         0{index + 1}
                       </span>
-                      <span className=" text-light">{item}</span>
+                      <span className="text-light">{item}</span>
                     </div>
                   </Col>
                 ))}
@@ -336,11 +332,11 @@ function Pachoo({ data = project }) {
       {data.features?.length > 0 && (
         <section className="py-5 bg-light">
           <Container>
-             <p className="primary-pachoo-color fs-5">
+             <p className="primary-pachoo-color typography-eyebrow">
                 {"{"} <span className="custom-grey"> 04 / Highlights</span> {"}"}
               </p>
          
-            <h2 className="fw-bold mb-4">Key features</h2>
+            <h2 className="mb-4">Key features</h2>
             <Row className="g-4">
               {data.features.map((feature) => (
                 <Col md={6} lg={4} key={feature.title}>
@@ -352,10 +348,10 @@ function Pachoo({ data = project }) {
                       style={{ height: 220, objectFit: "cover" }}
                     />
                     <Card.Body className="p-4">
-                      <Card.Title className="fw-bold">
+                      <Card.Title as="h3" className="typography-card-heading">
                         {feature.title}
                       </Card.Title>
-                      <Card.Text className="text-secondary mb-0">
+                      <Card.Text className="text-secondary mb-0 typography-card-description">
                         {feature.description}
                       </Card.Text>
                     </Card.Body>
@@ -371,12 +367,12 @@ function Pachoo({ data = project }) {
 {data.gallery?.length > 0 && (
   <section className="py-5">
     <Container className="py-lg-4">
- <p className="primary-pachoo-color fs-5">
+ <p className="primary-pachoo-color typography-eyebrow">
                 {"{"} <span className="custom-grey">  05 / Visual Showcase</span> {"}"}
               </p>
    
 
-      <h2 className="fw-bold mb-5">Design showcase</h2>
+      <h2 className="mb-5">Design showcase</h2>
 
       <div className="d-flex flex-column gap-5">
 
@@ -410,18 +406,18 @@ function Pachoo({ data = project }) {
                 index % 2 !== 0 ? "order-lg-2 ps-lg-5 " : "order-lg-1"
               }`}
             >
-               <p className="primary-pachoo-color fs-6">
+               <p className="primary-pachoo-color typography-eyebrow">
                 {"{"} <span className="custom-grey"> {item.category}</span> {"}"}
               </p>
             
 
-              <h3 className="fw-bold mt-3 mb-3">
+              <h3 className="mt-3 mb-3">
                 {item.title}
               </h3>
 
               <p
                 className="text-secondary mb-0"
-                style={{ maxWidth: 500, lineHeight: 1.8 }}
+                style={{ maxWidth: 500 }}
               >
                 {item.description}
               </p>

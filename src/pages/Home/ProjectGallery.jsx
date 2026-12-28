@@ -1,5 +1,5 @@
 import { Container } from "react-bootstrap";
-import { BtnV2 } from "../../components/common";
+import { PrimaryCTA } from "../../components/common";
 import Marquee from "react-fast-marquee";
 import {
   awns,
@@ -52,20 +52,20 @@ const ProjectGallery = () => {
       <Container className="mt-md-5 d-flex flex-column flex-md-row justify-content-between align-items-start">
         {/* Left Content */}
         <div className="mt-3">
-          <p className="custom-primary fs-5">
+          <p className="custom-primary typography-eyebrow">
             {"{"} <span className="text-light">My Project Gallery</span> {"}"}
           </p>
 
-          <h1 className="heading-hero text-light fw-normal">
+          <h2 className="text-light">
             A Visual Tour of My Work
             <br />
             and Ideas
-          </h1>
+          </h2>
         </div>
 
         {/* Right Button */}
         <div className="mt-3">
-          <BtnV2
+          <PrimaryCTA
             label="View All Projects"
             onClick={() => navigate("/my-work")}
           />

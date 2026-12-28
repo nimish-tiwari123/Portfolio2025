@@ -12,7 +12,7 @@ import { pachoo } from "../../assets/projects/pachoo";
 
 
 import { point } from "../../assets";
-import { BtnV1 } from "../../components/common";
+import { PrimaryCTA } from "../../components/common";
 import "./style.css";
 const Projects = () => {
   const projectData = [
@@ -123,12 +123,12 @@ const Projects = () => {
   ];
 
   return (
-    <div>
+    <main>
       <Container className="py-5 my-lg-5 ">
-        <p className="d-flex  gap-2 justify-content-center">
+        <p className="d-flex gap-2 justify-content-center typography-eyebrow">
           <img src={point} alt="design" /> My recent works
         </p>
-        <h1 className="heading-hero fw-normal display-4 text-center">
+        <h1 className="heading-hero text-center">
           Selected Work
         </h1>
         <Row className="g-4 g-md-5 px-0 mx-0 px-lg-5 mt-2 mt-md-4 mx-lg-4 ">
@@ -138,17 +138,17 @@ const Projects = () => {
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="img-fluid rounded-4 project-image"
+                  className="rounded-4 works-project-image"
                 />
                 <Row className="py-4 ">
                   <Col md={9}>
-                    <p className="custom-primary fw-medium project-category">
+                    <p className="typography-accent-on-light typography-eyebrow">
                       {"{"}{" "}
-                      <span className="text-dark ">{project.category}</span>{" "}
+                      <span className="text-dark">{project.category}</span>{" "}
                       {"}"}
                     </p>
-                    <h2 className="fw-normal project-title fw-medium">{project.title}</h2>
-                    <p className="mt-2 mt-md-3 custom-line project-desc custom-grey">
+                    <h2 className="typography-card-heading works-project-title">{project.title}</h2>
+                    <p className="typography-muted typography-card-description">
                       {project.description}
                     </p>
                   </Col>
@@ -158,12 +158,12 @@ const Projects = () => {
                     className="d-flex justify-content-md-end justify-content-start align-items-center"
                   >
                     {project.link ? (
-                     <BtnV1
+                     <PrimaryCTA
   label="View Project"
   onClick={() => window.location.href = project.link}
 />
                     ) : (
-                      <span className="text-muted fw-medium fs-5">
+                      <span className="text-muted typography-caption">
                         🚧 In Progress
                       </span>
                     )}
@@ -174,7 +174,7 @@ const Projects = () => {
           ))}
         </Row>
       </Container>
-    </div>
+    </main>
   );
 };
 

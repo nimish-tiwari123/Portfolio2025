@@ -1,21 +1,10 @@
-.project-category{
-    font-size: 1rem;
-}
-.project-title{
-    font-size: 2.2rem;
-}
-.project-desc{
-    font-size: 1.25rem;
+.works-project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
 }
 
-@media screen and (max-width:570px){
-   .project-category{
-    font-size: 1rem;
-}
-.project-title{
-    font-size: 1.5rem;
-}
-.project-desc{
-    font-size: 1rem;
-} 
+.works-project-title.typography-card-heading {
+  font-size: var(--font-size-h3);
 }

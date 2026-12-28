@@ -1,158 +1,89 @@
-import { Container, Row, Col, Form } from "react-bootstrap";
-import { cursor, hero } from "../../assets";
-import { call, email } from "../../assets/icons";
-import { BtnV1 } from "../../components/common";
-import { Formik } from "formik";
-import * as Yup from "yup";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FiMapPin } from "react-icons/fi";
+import { PrimaryCTA } from "../../components/common";
+import portrait from "../../assets/nimish-portrait.png";
+import resume from "../../assets/Nimish_Tiwari_Resume.pdf";
+import Journey from "./Journey";
+import "./style.css";
 
-// ✅ Validation Schema
-const validationSchema = Yup.object().shape({
-  name: Yup.string().required("Name is required"),
-  email: Yup.string()
-    .email("Invalid email address")
-    .required("Email is required"),
-  message: Yup.string().required("Message is required"),
-});
+gsap.registerPlugin(ScrollTrigger);
 
-const AboutContact = () => {
-  return (
-    <div>
-      <Container className="py-5 my-lg-5">
-        <Row>
-          {/* Left Column */}
-          <Col xs={12} md={6} className="mt-md-5  text-center">
-            <Row>
-              <Col lg={9} className="position-relative">
-                <img src={hero} alt="hero img" className="w-100" />
-                <img
-                  src={cursor}
-                  alt="cursor"
-                  className="cursor-img"
-                  width="80px"
-                />
-              </Col>
-            </Row>
+function ResumeButton({ className }) {
+  return <PrimaryCTA label="Download Resume" href={resume} download arrow className={className} />;
+}
 
-            {/* Email */}
-            <div className="d-flex gap-3 mt-4 mt-md-5 pt-4 ">
-              <div>
-                <img src={email} alt="email" />
-              </div>
-              <div className="text-start">
-                <p className="fs-5 opacity-50 m-0">Email Address</p>
-                <p className="fs-5 fw-medium m-0">
-                  nimish.tiwari0704<span className="custom-primary">@</span>
-                  gmail.com
-                </p>
-              </div>
-            </div>
-
-         
-          </Col>
-
-          {/* Right Column */}
-          <Col xs={12} md={6} className="overflow-auto h-100 mt-5 mt-md-0">
-            <p className="fs-4 fw-medium">Hi, I’m Nimish Tiwari</p>
-            <p className="fs-5 fw-medium line36">
-              I design simple, clean, and meaningful digital experiences that
-              put users first. With a strong eye for detail and a background in
-              front-end development, I bring ideas to life through thoughtful
-              and intuitive UI/UX design.
-            </p>
-
-            <p className="fs-5 opacity-50 line36">
-              From research to final UI, I blend design and development to
-              create engaging digital experiences for startups and creators.
-            </p>
-            <p className="fs-5 fw-medium">
-              Let’s connect and make your vision come to life.
-            </p>
-
-            {/* Contact Form */}
-            <div className="p-4 p-md-5 bg-white rounded-4 shadow-sm mt-4">
-              <h5 className="mb-3 fs-3">Let's get in touch</h5>
-
-              <Formik
-                initialValues={{ name: "", email: "", message: "" }}
-                validationSchema={validationSchema}
-                onSubmit={(values, { resetForm }) => {
-                  console.log("Form Submitted:", values);
-                  alert("Message sent successfully!");
-                  resetForm();
-                }}
-              >
-                {({
-                  handleSubmit,
-                  handleChange,
-                  values,
-                  errors,
-                  touched,
-                  handleBlur,
-                }) => (
-                  <Form noValidate onSubmit={handleSubmit} className="mt-4">
-                    {/* Name */}
-                    <Form.Group className="mb-3">
-                      <Form.Control
-                        type="text"
-                        name="name"
-                        placeholder="Name"
-                        className="bg-light p-3 border-0"
-                        value={values.name}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.name && !!errors.name}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.name}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-
-                    {/* Email */}
-                    <Form.Group className="mb-3">
-                      <Form.Control
-                        type="email"
-                        name="email"
-                        placeholder="Email"
-                        className="bg-light p-3 border-0"
-                        value={values.email}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.email && !!errors.email}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.email}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-
-                    {/* Message */}
-                    <Form.Group className="mb-4">
-                      <Form.Control
-                        as="textarea"
-                        rows={4}
-                        name="message"
-                        placeholder="Message"
-                        className="bg-light p-3 border-0"
-                        value={values.message}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        isInvalid={touched.message && !!errors.message}
-                      />
-                      <Form.Control.Feedback type="invalid">
-                        {errors.message}
-                      </Form.Control.Feedback>
-                    </Form.Group>
-
-                    {/* Submit Button */}
-                    <BtnV1 label="Send Message" pad="px-5 py-3" type="submit" />
-                  </Form>
-                )}
-              </Formik>
-            </div>
-          </Col>
-        </Row>
-      </Container>
+function AboutHero() {
+  return <section className="about-section about-hero" aria-labelledby="about-title">
+    <div className="about-wrap about-hero-layout">
+      <div className="about-hero-copy">
+        <p className="typography-eyebrow">A little about me</p>
+        <h1 id="about-title"><span className="about-title-line"><span>Curious by nature.</span></span><span className="about-title-line"><span>Designer by choice.</span></span></h1>
+        <div className="about-intro">
+          <p className="typography-hero-description">Hey, I’m Nimish — a UI/UX designer with 2.5+ years of experience creating intuitive and meaningful digital experiences.</p>
+          <p>With a background in frontend development, I approach design with an understanding of both how products look and how they work. I enjoy simplifying complex problems, exploring new possibilities and creating experiences that serve both users and businesses.</p>
+        </div>
+        <ul className="about-facts typography-caption">
+          <li><FiMapPin aria-hidden="true" />Based in India</li>
+          <li>Open to global opportunities</li>
+          <li>UI/UX &amp; Product Designer</li>
+        </ul>
+        <div className="about-actions"><ResumeButton /><PrimaryCTA label="Let’s Connect" to="#contact" arrow className="about-secondary-cta" /></div>
+      </div>
+      <figure className="about-hero-portrait">
+        <div className="about-portrait-frame"><img src={portrait} alt="Nimish Tiwari" width="1293" height="1216" fetchPriority="high" /></div>
+        <figcaption className="typography-caption">Nimish Tiwari · Indore, India</figcaption>
+      </figure>
     </div>
-  );
-};
+  </section>;
+}
 
-export default AboutContact;
+export default function AboutContact() {
+  const page = useRef(null);
+
+  useLayoutEffect(() => {
+    const title = document.title;
+    const description = document.querySelector('meta[name="description"]');
+    const content = description?.content;
+    document.title = "About Nimish Tiwari | UI/UX & Product Designer";
+    if (description) description.content = "Meet Nimish Tiwari, a UI/UX and product designer based in India. Explore his journey from frontend development to product design and how he approaches his work.";
+    return () => {
+      document.title = title;
+      if (description) description.content = content;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    const root = page.current;
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".about-title-line span", { yPercent: 105, duration: .65, stagger: .12, ease: "power3.out" });
+      gsap.from(".about-intro p", { opacity: 0, y: 9, duration: .55, stagger: .12, delay: .28 });
+      gsap.from(".about-portrait-frame", { clipPath: "inset(10% 0 100% 0 round 22px)", duration: .8, ease: "power3.out" });
+      gsap.utils.toArray("[data-about-reveal]", root).forEach((target) => {
+        gsap.from(target, { opacity: .55, y: 12, duration: .5, scrollTrigger: { trigger: target, start: "top 92%" } });
+      });
+      gsap.from(".about-stat dt span", { opacity: .4, y: 12, stagger: .11, duration: .45, scrollTrigger: { trigger: ".about-stats", start: "top 89%" } });
+      gsap.fromTo(".about-timeline-track span", { scaleY: 0 }, {
+        scaleY: 1, transformOrigin: "top", ease: "none",
+        scrollTrigger: { trigger: ".about-timeline", start: "top 80%", end: "bottom 68%", scrub: .25 },
+      });
+      gsap.utils.toArray(".about-timeline-entry", root).forEach((entry) => {
+        gsap.from(entry, {
+          opacity: .5, y: 10, ease: "none",
+          scrollTrigger: { trigger: entry, start: "top 85%", end: "top 70%", scrub: .2, toggleClass: { targets: entry, className: "is-current" } },
+        });
+      });
+    }, root);
+    media.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.to(".about-portrait-frame img", { y: 15, ease: "none", scrollTrigger: { trigger: ".about-hero", start: "top top", end: "bottom top", scrub: .25 } });
+    }, root);
+    return () => media.revert();
+  }, []);
+
+  return <main className="about-page" ref={page}>
+    <AboutHero />
+    <Journey />
+  </main>;
+}

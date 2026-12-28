@@ -1,57 +1,67 @@
-
-
-import { Container } from "react-bootstrap";
-import { point } from "../../assets";
-import { BtnV2 } from "../../components/common";
-import "./hero.css";
-import { useNavigate } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PrimaryCTA } from "../../components/common";
+import portrait from "../../assets/nimish-portrait.png";
 import resume from "../../assets/Nimish_Tiwari_Resume.pdf";
-const HeroSection = () => {
-  const navigate = useNavigate();
+import "./hero.css";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const lines = ["I turn complex ideas", "into simple, useful", "digital experiences."];
+
+export default function HeroSection() {
+  const section = useRef(null);
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add({
+      desktop: "(min-width: 992px)",
+      motion: "(prefers-reduced-motion: no-preference)",
+    }, ({ conditions }) => {
+      if (!conditions.motion) return;
+      const desktop = conditions.desktop;
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: section.current,
+          start: "top top+=80",
+          end: "bottom top",
+          scrub: 0.35,
+        },
+        defaults: { ease: "none" },
+      })
+        .to(".hero-portrait", { yPercent: desktop ? 8 : 0 }, 0)
+        .to(".hero-copy", { yPercent: desktop ? -6 : 0 }, 0)
+        .to(".portrait-fade", { yPercent: desktop ? -17 : -12 }, 0);
+    }, section.current);
+    return () => media.revert();
+  }, []);
 
   return (
-    <section className="hero-section">
-      <Container>
-        <div className="hero-content mx-auto text-center w-100">
-          <div className="availability-badge d-inline-flex align-items-center gap-2 mb-3 mb-md-4 fw-semibold">
-            <img src={point} alt="Available" />
-            <span>Available for Full-Time Roles</span>
-          </div>
-
-          <h1 className="heading-hero fw-bold ">
-            From UI/UX to Branding,
-            I Design{" "}<span className="brush-border">Digital Experiences</span>{" "}That Matter.
-          </h1>
-          <p className="hero-description mx-auto mt-3 mt-md-4 opacity-75">
-            I’m Nimish, a UI/UX & Graphic Designer focused on creating intuitive digital products, thoughtful visual identities, and clear, engaging experiences. I’m also exploring motion and video to expand how I bring ideas to life.  </p>
-
-          <div className="d-flex flex-column flex-md-row justify-content-center align-items-center gap-0 gap-md-3">
-           <button
-  onClick={() => window.open(resume, "_blank")}
-  className="bg-dark text-white border-0 rounded-pill px-4 download-btn mt-4"
->
-  Download Resume
-</button>
-
-            <BtnV2
-              label="View My Work"
-              onClick={() => navigate("/my-work")}
-            />
-          </div>
-          {/* Expertise */}
-          <div className="hero-expertise d-flex flex-wrap justify-content-center align-items-center gap-2 gap-md-3 mt-4 opacity-75">
-            <span className="expertise-item">UI/UX Design</span>
-            <span className="expertise-dot">•</span>
-            <span className="expertise-item">Graphic Design</span>
-            <span className="expertise-dot">•</span>
-            <span className="expertise-item">Branding</span>
-            <span className="expertise-dot">•</span>
-            <span className="expertise-item">Motion & Video</span>
-          </div>
+    <section className="intro-hero" ref={section} aria-labelledby="hero-heading">
+      <div className="hero-portrait">
+        <div className="portrait-reveal">
+          <img src={portrait} alt="Nimish Tiwari" fetchPriority="high" />
+          <img src={portrait} alt="" className="portrait-soft" />
+          <div className="portrait-fade" aria-hidden="true" />
         </div>
-      </Container>
+      </div>
+      <div className="hero-copy hero-title">
+        <div className="hero-status">Available for full-time roles</div>
+        <h1 id="hero-heading">
+          {lines.map((line, index) => (
+            <span className="hero-line" key={line}>
+              <span style={{ animationDelay: (0.32 + index * 0.08) + "s" }}>{line} </span>
+            </span>
+          ))}
+        </h1>
+        <div className="hero-role">UI/UX DESIGNER · PRODUCT DESIGNER</div>
+      </div>
+      <div className="hero-copy hero-bio">
+        <p>I'm a UI/UX designer with 2.5+ years of experience designing digital products across SaaS, healthcare, food delivery and consumer applications.</p>
+        <p>With a background in frontend development, I think beyond how a product looks — focusing on how it works, feels and solves real problems.</p>
+        <div className="work-reveal"><PrimaryCTA label="Download Resume" href={resume} download arrow /></div>
+      </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

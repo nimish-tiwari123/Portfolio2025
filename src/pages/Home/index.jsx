@@ -1,9 +1,8 @@
 import InfiniteMarquee from "../../components/section/Marquee";
-import ContactSection from "./ContactSection";
+import ClientStories from "./ClientStories";
 import HeroSection from "./HeroSection";
-import ProjectGallery from "./ProjectGallery";
 import ProjectSection from "./ProjectSection";
-import StatsSection from "./StatsSection";
+import ProfileSection from "./ProfileSection";
 import TechStack from "./TechStack";
 
 const Home = () => {
@@ -29,18 +28,15 @@ const Home = () => {
     "Sports & Recreation"
   ];
   return (
-    <div>
+    <main id="home">
       <HeroSection />
       <InfiniteMarquee items={stats} speed={45} gap={56} />
       <ProjectSection />
+      <ProfileSection />
       <TechStack />
+      <ClientStories />
       <InfiniteMarquee items={stats2} speed={45} gap={56} />
-      <ProjectGallery/>
-      <StatsSection />
-      <ContactSection/>
-      <InfiniteMarquee items={stats} speed={45} gap={56} />
-
-    </div>
+    </main>
   );
 };
 

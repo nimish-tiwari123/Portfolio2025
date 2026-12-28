@@ -1,3 +1,4 @@
+import ProjectBackLink from "../ProjectBackLink";
 
 import { Card, Col, Container, Row, Image } from "react-bootstrap";
 
@@ -151,7 +152,7 @@ function Ftact({ data = project }) {
       {/* 01 — Hero */}
       <section className="py-5">
         <Container>
-
+          <ProjectBackLink />
           <Row className="align-items-end gy-4 mb-4">
             <Col lg={8}>
               <div className="d-inline-flex align-items-center gap-2 bg-secondary-subtle rounded-pill px-3 py-2 small mb-3">
@@ -159,18 +160,18 @@ function Ftact({ data = project }) {
                 Confidential Client Project
               </div>
 
-              <h1 className="display-3 fw-bold mb-3">
+              <h1 className="mb-3">
                 {data.title}
               </h1>
 
-              <p className="fs-5 text-secondary mb-0" style={{ maxWidth: 720 }}>
+              <p className="text-secondary mb-0 typography-hero-description" style={{ maxWidth: 720 }}>
                 {data.description}
               </p>
             </Col>
 
             <Col lg={4} className="text-lg-end">
               <span className="text-secondary small">PROJECT PERIOD</span>
-              <div className="fw-semibold">{data.year}</div>
+              <div className="typography-emphasis">{data.year}</div>
             </Col>
           </Row>
 
@@ -195,17 +196,17 @@ function Ftact({ data = project }) {
 
           <Row className="gy-4 mb-5">
             <Col lg={4}>
-              <p className="primary-ftact-color fs-5">
+              <p className="primary-ftact-color typography-eyebrow">
                 {"{"} <span className="custom-grey">01 / Project Overview</span> {"}"}
               </p>
 
-              <h2 className="fw-bold mt-3">
+              <h2 className="mt-3">
                 About the Project
               </h2>
             </Col>
 
             <Col lg={8}>
-              <p className="fs-5 text-secondary mb-0 lh-lg">
+              <p className="text-secondary mb-0 typography-section-description">
                 {data.overview}
               </p>
             </Col>
@@ -213,11 +214,11 @@ function Ftact({ data = project }) {
 
           <div>
             <div className="mb-4">
-              <span className="primary-ftact-color small fw-semibold">
+              <span className="primary-ftact-color typography-eyebrow">
                 THE DIGITAL ECOSYSTEM
               </span>
 
-              <h3 className="fw-bold mt-3 mb-2">
+              <h3 className="mt-3 mb-2">
                 Three roles. One connected sports ecosystem.
               </h3>
 
@@ -255,11 +256,11 @@ function Ftact({ data = project }) {
                         <item.icon size={22} />
                       </div>
 
-                      <h5 className="fw-bold mt-4">
+                      <h4 className="mt-4">
                         {item.title}
-                      </h5>
+                      </h4>
 
-                      <p className="text-secondary mb-0">
+                      <p className="text-secondary mb-0 typography-card-description">
                         {item.description}
                       </p>
                     </Card.Body>
@@ -277,11 +278,11 @@ function Ftact({ data = project }) {
       <section className="py-5 bg-light">
         <Container>
 
-          <p className="primary-ftact-color fs-5">
+          <p className="primary-ftact-color typography-eyebrow">
             {"{"} <span className="custom-grey">02 / Project Information</span> {"}"}
           </p>
 
-          <h2 className="fw-bold mb-4">
+          <h2 className="mb-4">
             Project at a glance
           </h2>
 
@@ -299,7 +300,7 @@ function Ftact({ data = project }) {
                   <div className="small text-secondary mb-2">
                     {label}
                   </div>
-                  <div className="fw-semibold">{value || "—"}</div>
+                  <div className="typography-emphasis">{value || "—"}</div>
                 </div>
               </Col>
             ))}
@@ -315,11 +316,11 @@ function Ftact({ data = project }) {
 
           <Row className="gy-4 py-4">
             <Col lg={4}>
-              <p className="primary-ftact-color fs-5">
+              <p className="primary-ftact-color typography-eyebrow">
                 {"{"} <span className="text-light">03 / My Contribution</span> {"}"}
               </p>
 
-              <h2 className="text-light fw-medium">
+              <h2 className="text-light">
                 What I worked on
               </h2>
 
@@ -336,12 +337,12 @@ function Ftact({ data = project }) {
                   <Col sm={6} key={item.title}>
                     <div className="ftact-border rounded-4 px-4 py-3 h-100">
                       <div className="d-flex justify-content-between mb-2">
-                        <span className="primary-ftact-color fs-5 fw-bold d-block">
+                        <span className="primary-ftact-color d-block typography-small-heading typography-emphasis">
                           0{index + 1}
                         </span>
                       </div>
 
-                      <h6 className="text-light">{item.title}</h6>
+                      <h3 className="text-light typography-card-heading">{item.title}</h3>
                     </div>
                   </Col>
                 ))}
@@ -357,11 +358,11 @@ function Ftact({ data = project }) {
       <section className="py-5 bg-light">
         <Container>
 
-          <p className="primary-ftact-color fs-5">
+          <p className="primary-ftact-color typography-eyebrow">
             {"{"} <span className="custom-grey">04 / Product Highlights</span> {"}"}
           </p>
 
-          <h2 className="fw-bold mb-3">
+          <h2 className="mb-3">
             More than just team management.
           </h2>
 
@@ -380,11 +381,11 @@ function Ftact({ data = project }) {
                       <feature.icon size={22} />
                     </div>
 
-                    <h5 className="fw-bold mb-3">
+                    <h3 className="typography-card-heading mb-3">
                       {feature.title}
-                    </h5>
+                    </h3>
 
-                    <p className="text-secondary mb-0 lh-lg">
+                    <p className="text-secondary mb-0 typography-card-description">
                       {feature.description}
                     </p>
                   </Card.Body>
@@ -402,11 +403,11 @@ function Ftact({ data = project }) {
         <section className="py-5">
           <Container className="py-lg-4">
 
-            <p className="primary-ftact-color fs-5">
+            <p className="primary-ftact-color typography-eyebrow">
               {"{"} <span className="custom-grey">05 / Visual Showcase</span> {"}"}
             </p>
 
-            <h2 className="fw-bold mb-5">
+            <h2 className="mb-5">
               A closer look at the experience.
             </h2>
 
@@ -446,11 +447,11 @@ function Ftact({ data = project }) {
                         : "order-lg-1"
                     }`}
                   >
-                    <p className="primary-ftact-color fs-6">
+                    <p className="primary-ftact-color typography-eyebrow">
                       {"{"} <span className="custom-grey">{item.category}</span> {"}"}
                     </p>
 
-                    <h3 className="fw-bold mt-3 mb-3">
+                    <h3 className="mt-3 mb-3">
                       {item.title}
                     </h3>
 
@@ -458,7 +459,6 @@ function Ftact({ data = project }) {
                       className="text-secondary mb-0"
                       style={{
                         maxWidth: 500,
-                        lineHeight: 1.8,
                       }}
                     >
                       {item.description}

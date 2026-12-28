@@ -1,135 +1,80 @@
-import { useState } from "react";
-import { Navbar, Nav, Container, Offcanvas } from "react-bootstrap";
-import { BtnV1 } from "../../components/common";
-import { logoDark as logo } from "../../assets";
-import { menu } from "../../assets/icons";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { PrimaryCTA } from "../../components/common";
+import { appRoutesConstants } from "../../routes/appRoutesConstants";
 import "./style.css";
-import { NavLink, useNavigate } from "react-router-dom";
 
-const PortfolioNavbar = () => {
-  const navigate = useNavigate();
-  const [show, setShow] = useState(false);
+const workPaths = [
+  appRoutesConstants.pachoo,
+  appRoutesConstants.brevio,
+  appRoutesConstants.linxed,
+  appRoutesConstants.ftact,
+  appRoutesConstants.slate,
+  appRoutesConstants.ludo,
+];
 
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
+export default function PortfolioNavbar() {
+  const nav = useRef(null);
+  const toggle = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
+  const worksCurrent = currentPath === appRoutesConstants.myWork ? "page" : workPaths.includes(currentPath) ? "location" : undefined;
 
- 
+  useEffect(() => {
+    const element = nav.current;
+    const updateGlass = () => element.toggleAttribute("data-scrolled", window.scrollY > 12);
+
+    updateGlass();
+    window.addEventListener("scroll", updateGlass, { passive: true });
+    return () => window.removeEventListener("scroll", updateGlass);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const mobile = window.matchMedia("(max-width: 720px)");
+    const closeOnResize = () => { if (!mobile.matches) setMenuOpen(false); };
+    mobile.addEventListener("change", closeOnResize);
+    return () => mobile.removeEventListener("change", closeOnResize);
+  }, [menuOpen]);
 
   return (
-    <>
-      <Navbar expand="lg" className="py-3 border-bottom">
-        <Container>
-          {/* Logo */}
-          <Navbar.Brand href="/" className="d-flex align-items-center">
-            <img
-              src={logo}
-              alt="logo"
-              width="120"
-              className="d-inline-block align-top me-2"
-            />
-          </Navbar.Brand>
-
-          {/* Custom Toggle Button */}
-          <div className="d-lg-none" onClick={show ? handleClose : handleShow}>
-            <div className="menu-box rounded-circle shadow-sm d-flex justify-content-center align-items-center bg-white">
-              <img src={menu} alt="Menu" />
-            </div>
-          </div>
-
-          {/* Normal desktop nav */}
-          <div className="d-none d-lg-flex justify-content-center w-100">
-          <Nav className="mx-auto">
-  <NavLink
-    to="/my-work"
-    className={({ isActive }) =>
-      `fw-medium mx-3 nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    My Work
-  </NavLink>
-  <NavLink
-    to="/about-contact"
-    className={({ isActive }) =>
-      `fw-medium mx-3 nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    About & Contact
-  </NavLink>
-</Nav>
-
-
-            {/* Right Side Email + Button */}
-            <div className="d-flex align-items-center">
-              <div className="pe-3">
-                <span className="text-muted opacity-75">Email : </span>
-                <a
-                  href="mailto:nimish.tiwari0704@gmail.com"
-                  className="text-decoration-none text-dark"
-                >
-                  nimish.tiwari0704@gmail.com
-                </a>
-              </div>
-              <BtnV1 label="Contact Me" onClick={()=>navigate("/about-contact")} />
-            </div>
-          </div>
-        </Container>
-      </Navbar>
-
-      {/* Offcanvas for small screens */}
-      <Offcanvas
-        show={show}
-        onHide={handleClose}
-        placement="top"
-        className="h-offcanvas pb-5 "
+    <nav ref={nav} className="portfolio-nav" aria-label="Main" data-menu-open={menuOpen}
+      onKeyDown={(event) => {
+        if (menuOpen && event.key === "Escape") {
+          setMenuOpen(false);
+          toggle.current.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}
+    >
+      <Link to="/" className="portfolio-nav__brand" onClick={() => setMenuOpen(false)}>Nimish Tiwari</Link>
+      <button ref={toggle} className="portfolio-nav__toggle" type="button" aria-expanded={menuOpen}
+        aria-controls="portfolio-menu" aria-label={menuOpen ? "Close menu" : "Open menu"}
+        onClick={() => setMenuOpen(!menuOpen)}
       >
-        <Offcanvas.Header closeButton>
-          <Offcanvas.Title>
-               <Navbar.Brand href="/" className="d-flex align-items-center">
-          <img src={logo} alt="logo" width="100" />
-          </Navbar.Brand>
-          </Offcanvas.Title>
-        </Offcanvas.Header>
-        <Offcanvas.Body>
-         <Nav className="flex-column text-center">
-  <NavLink
-    to="/my-work"
-    className={({ isActive }) =>
-      `fw-medium my-2 text-dark nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    My Work
-  </NavLink>
-  <NavLink
-    to="/about-contact"
-    className={({ isActive }) =>
-      `fw-medium my-2 text-dark nav-link ${isActive ? "active" : ""}`
-    }
-    onClick={handleClose}
-  >
-    About & Contact
-  </NavLink>
-</Nav>
-
-
-          <div className="text-center mt-5">
-            <div className="mb-3">
-              <span className="text-muted opacity-75">Email : </span>
-              <a
-                href="mailto:nimish.tiwari0704@gmail.com"
-                className="text-decoration-none text-dark"
-              >
-                nimish.tiwari0704@gmail.com
-              </a>
-            </div>
-            <BtnV1 label="Contact Me" onClick={()=>navigate("/about-contact")} />
-          </div>
-        </Offcanvas.Body>
-      </Offcanvas>
-    </>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          {menuOpen
+            ? <path d="m6 6 12 12M18 6 6 18" />
+            : <path d="M12 6h8M4 12h16M9 18h11" />}
+        </svg>
+      </button>
+      <button className="portfolio-nav__backdrop" type="button" tabIndex={-1} aria-label="Dismiss menu"
+        onPointerDown={(event) => event.preventDefault()}
+        onClick={() => { setMenuOpen(false); toggle.current.focus(); }}
+      />
+      <div className="portfolio-nav__menu" id="portfolio-menu">
+        <div className="portfolio-nav__links">
+          <NavLink to={appRoutesConstants.home} end onClick={() => setMenuOpen(false)}>Home</NavLink>
+          <NavLink to={appRoutesConstants.aboutContact} onClick={() => setMenuOpen(false)}>About</NavLink>
+          <Link to={appRoutesConstants.myWork} aria-current={worksCurrent} onClick={() => setMenuOpen(false)}>Works</Link>
+          <NavLink to={appRoutesConstants.aiWorkflow} onClick={() => setMenuOpen(false)}>My AI Workflow</NavLink>
+        </div>
+        <PrimaryCTA label="Contact Me" to={appRoutesConstants.contact} aria-current={currentPath === appRoutesConstants.contact ? "page" : undefined}
+          onClick={() => setMenuOpen(false)} arrow />
+      </div>
+    </nav>
   );
-};
-
-export default PortfolioNavbar;
+}

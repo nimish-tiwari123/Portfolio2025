@@ -1,10 +1,12 @@
 import Home from "./Home";
 import Projects from "./Projects";
 import AboutContact from "./AboutContact";
+import Contact from "./Contact";
 import Pachoo from "./Projects/Pachoo";
 import Brevio from "./Projects/Brevio";
 import Ftact from "./Projects/Ftact";
 import Linxed from "./Projects/Linxed";
 import Slate from "./Projects/Slate";
 import Ludo from "./Projects/Ludo";
-export { Home, Projects, AboutContact, Pachoo, Brevio, Linxed, Ftact, Slate, Ludo };
+import AIWorkflow from "./AIWorkflow";
+export { Home, Projects, AboutContact, Contact, Pachoo, Brevio, Linxed, Ftact, Slate, Ludo, AIWorkflow };

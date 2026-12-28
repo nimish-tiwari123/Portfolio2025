@@ -1,23 +1,173 @@
-.menu-box{
-    width: 48px;
-    height: 48px;
+:root {
+  --portfolio-nav-height: 68px;
+  --portfolio-edge: max(3vw, (100vw - 1700px) / 2);
 }
-.h-offcanvas{
-    height: 60vh !important;
+
+.portfolio-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--portfolio-nav-height);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-inline: var(--portfolio-edge);
+  background-color: #fff;
+  transition: background-color .38s ease, box-shadow .38s ease;
 }
-.nav-link.active {
+
+.portfolio-nav[data-scrolled] {
+  background-color: rgb(255 255 255 / 74%);
+  backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: 0 1px rgb(0 0 0 / 7%), 0 6px 24px rgb(0 0 0 / 4%);
+}
+
+.portfolio-nav a:not(.primary-cta) {
   color: var(--dark);
-  font-weight: 600;
-  position: relative;
+  text-decoration: none;
 }
-.nav-link.active::after {
+
+.portfolio-nav__brand {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.portfolio-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 34px);
+}
+
+.portfolio-nav__links a {
+  position: relative;
+  padding-block: 8px;
+  transition: color .28s ease;
+}
+
+.portfolio-nav__links a[aria-current] {
+  font-weight: var(--font-weight-heading);
+}
+
+.portfolio-nav__links a[aria-current]::after {
   content: "";
   position: absolute;
-  left: 50%; 
-  bottom: 2px;
-  transform: translateX(-50%); 
-  width: 25px;
-  height: 4px;
+  inset: auto 0 3px;
+  height: 3px;
+  border-radius: 999px;
   background: var(--primary);
-  border-radius: 20px;
+}
+
+.portfolio-nav__links:has(a:hover) a:not(:hover, [aria-current]) {
+  color: var(--text-muted);
+}
+
+.portfolio-nav__menu { display: contents; }
+.portfolio-nav__toggle, .portfolio-nav__backdrop { display: none; }
+
+.portfolio-nav__menu > .primary-cta {
+  justify-self: end;
+}
+
+#ai-workflow, #contact {
+  scroll-margin-top: calc(var(--portfolio-nav-height) + 12px);
+}
+
+@media (max-width: 720px) {
+  .portfolio-nav {
+    --mobile-menu-glass: rgb(255 255 255 / 86%);
+    --mobile-menu-blur: blur(22px) saturate(145%);
+    height: auto;
+    min-height: var(--portfolio-nav-height);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 8px 5vw;
+  }
+  .portfolio-nav[data-menu-open="true"] {
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .portfolio-nav[data-menu-open="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--mobile-menu-glass);
+    backdrop-filter: var(--mobile-menu-blur);
+  }
+  .portfolio-nav__brand { white-space: normal; overflow-wrap: anywhere; }
+
+  .portfolio-nav__toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px #00000012;
+    cursor: pointer;
+  }
+
+  .portfolio-nav__toggle path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+
+  .portfolio-nav__menu, .portfolio-nav__backdrop {
+    position: absolute;
+    inset: 100% 0 auto;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s, transform .3s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .portfolio-nav__backdrop {
+    display: block;
+    height: calc(100dvh - var(--portfolio-nav-height));
+    padding: 0;
+    border: 0;
+    background: #0003;
+  }
+
+  .portfolio-nav__menu {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+    max-height: calc(100dvh - var(--portfolio-nav-height));
+    overflow: auto;
+    padding: 18px 5vw 24px;
+    border-bottom: 1px solid #ffffffa0;
+    border-radius: 0 0 22px 22px;
+    background: var(--mobile-menu-glass);
+    backdrop-filter: var(--mobile-menu-blur);
+    box-shadow: 0 16px 32px #0002;
+    transform: translateY(-18px);
+  }
+
+  .portfolio-nav[data-menu-open="true"] :is(.portfolio-nav__menu, .portfolio-nav__backdrop) {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .portfolio-nav__links {
+    display: grid;
+    gap: 0;
+    width: 100%;
+  }
+  .portfolio-nav__links a { padding-block: 12px; border-bottom: 1px solid #15171314; }
+  .portfolio-nav__links a[aria-current]::after { inset-inline-end: auto; width: 28px; }
+  .portfolio-nav__menu > .primary-cta { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-nav, .portfolio-nav__links a, .portfolio-nav__menu, .portfolio-nav__backdrop { transition: none; }
 }

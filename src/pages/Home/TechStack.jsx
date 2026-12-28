@@ -1,69 +1,112 @@
-import { Container, Row, Col, Card } from "react-bootstrap";
-import {
-  figma,
-  illustrator,
-  photoshop,
-  html,
-  css,
-  bootstrap,
-  javascript,
-  reactjs,
-  framer,
-} from "../../assets/techstack"; 
-import { point } from "../../assets";
-import "./style.css";
+import { createElement, useState } from "react";
+import { FiCode, FiLayers, FiPause, FiPenTool, FiPlay, FiZap } from "react-icons/fi";
+import { SiFigma, SiReact } from "react-icons/si";
+import { TbBrandOpenai } from "react-icons/tb";
+import { PrimaryCTA } from "../../components/common";
+import { appRoutesConstants } from "../../routes/appRoutesConstants";
+import "./toolbox.css";
 
-const techItems = [
-  { name: "Figma", icon: figma },
-  { name: "Illustrator", icon: illustrator },
-  { name: "Photoshop", icon: photoshop },
-  { name: "HTML", icon: html },
-  { name: "CSS", icon: css },
-  { name: "Bootstrap", icon: bootstrap },
-  { name: "Javascript", icon: javascript },
-  { name: "React Js", icon: reactjs },
-  { name: "Framer", icon: framer },
+const tools = [
+  { name: "Figma", Icon: SiFigma },
+  { name: "ChatGPT", Icon: TbBrandOpenai },
+  { name: "Photoshop", abbreviation: "Ps" },
+  { name: "Illustrator", abbreviation: "Ai" },
+  { name: "After Effects", abbreviation: "Ae" },
+  { name: "Premiere Pro", abbreviation: "Pr" },
+  { name: "React", Icon: SiReact },
+  { name: "JavaScript", abbreviation: "JS" },
 ];
 
-const TechStack = () => {
-  return (
-    <section className="py-5 bg-light techstack-section ">
-      <Container>
-        <Row className="align-items-center py-md-5">
-          {/* Left Side Title */}
-          <Col md={4} className="mb-4 mb-md-0">
-                 <p className="d-flex  gap-2 fs-5 text-secondary">
-              <img src={point} alt="design" /> Tools & Skills
-            </p>
-            <h1 className="heading-hero fw-normal ">
-              My creative toolbox
-            </h1>
-          </Col>
+const services = [
+  {
+    title: "UI/UX & Product Design",
+    Icon: FiLayers,
+    description: "Designing intuitive digital products through user flows, wireframes, interactive prototypes, design systems and user-focused interfaces.",
+    skills: "User Research · Wireframing · Prototyping · Design Systems",
+  },
+  {
+    title: "Frontend Development",
+    Icon: FiCode,
+    description: "Bringing designs closer to reality by building responsive interfaces and understanding how digital products work behind the screens.",
+    skills: "HTML · CSS · JavaScript · React · Next.js",
+  },
+  {
+    title: "Visual & Motion Design",
+    Icon: FiPenTool,
+    description: "Creating visual identities, marketing creatives, social media graphics, product visuals and motion-based experiences.",
+    skills: "Branding · Graphics · Social Media · Motion Design",
+  },
+  {
+    title: "AI-Assisted Design",
+    Icon: FiZap,
+    description: "Using AI to explore concepts, generate ideas, speed up design iterations and experiment with better ways to solve problems.",
+    skills: "AI Exploration · Idea Generation · Design Acceleration",
+  },
+];
 
-          {/* Right Side Grid */}
-          <Col md={8}>
-            <Row className="g-4">
-              {techItems.map((item, index) => (
-                <Col xs={6} sm={4} md={4} key={index}>
-                  <Card className="border-0 shadow-sm h-100 text-center p-3 rounded-4 tech-card">
-                    <Card.Body className="d-flex flex-column align-items-center justify-content-center">
-                      <img
-                        src={item.icon}
-                        alt={item.name}
-                        width="40"
-                        className="mb-3"
-                      />
-                      <Card.Text className="fw-medium">{item.name}</Card.Text>
-                    </Card.Body>
-                  </Card>
-                </Col>
-              ))}
-            </Row>
-          </Col>
-        </Row>
-      </Container>
+function ToolList({ duplicate = false }) {
+  return (
+    <ul className="toolbox-tools" role="list" aria-hidden={duplicate || undefined}>
+      {tools.map(({ name, Icon, abbreviation }) => (
+        <li key={name}>
+          <span className="toolbox-tool-mark" aria-hidden="true">
+            {Icon ? <Icon /> : abbreviation}
+          </span>
+          {name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function TechStack() {
+  const [paused, setPaused] = useState(false);
+
+  return (
+    <section id="ai-workflow" className="toolbox-section" aria-labelledby="toolbox-heading">
+      <div className="toolbox-layout">
+        <div className="toolbox-intro">
+          <p className="toolbox-eyebrow">What I Do</p>
+          <h2 id="toolbox-heading">Designing digital experiences from ideas to reality.</h2>
+          <p className="toolbox-description">
+            I combine product thinking, thoughtful UI/UX design and frontend knowledge to
+            create digital experiences that are useful, intuitive and visually engaging.
+          </p>
+          <PrimaryCTA label="Explore My Work" to={appRoutesConstants.myWork} arrow />
+
+          <div className="toolbox-tools-header">
+            <h3 className="toolbox-tools-heading">Tools &amp; Technologies</h3>
+            <button
+              className="toolbox-marquee-toggle"
+              type="button"
+              aria-label={paused ? "Play tools marquee" : "Pause tools marquee"}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <FiPlay aria-hidden="true" /> : <FiPause aria-hidden="true" />}
+            </button>
+          </div>
+          <div className="toolbox-marquee" data-paused={paused}>
+            <div className="toolbox-marquee-track">
+              <ToolList />
+              <ToolList duplicate />
+            </div>
+          </div>
+        </div>
+
+        <ol className="toolbox-services" role="list" aria-label="Services">
+          {services.map(({ title, Icon, description, skills }, index) => (
+            <li className="toolbox-service" key={title}>
+              <div className="toolbox-service-header" aria-hidden="true">
+                <span className="toolbox-service-icon">{createElement(Icon)}</span>
+                <span className="toolbox-service-number">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <p className="toolbox-service-skills">{skills}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
-};
-
-export default TechStack;
+}
