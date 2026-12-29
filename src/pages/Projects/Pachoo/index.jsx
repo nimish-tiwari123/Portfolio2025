@@ -89,7 +89,7 @@ const project = {
 };
 // Reusable App Store Buttons
 const AppStores = ({ playStoreUrl, appStoreUrl }) => (
-  <div className="d-flex flex-wrap gap-2 mt-4">
+  <div className="pachoo-app-stores d-flex flex-wrap gap-2 mt-4">
     {playStoreUrl && (
       <PrimaryCTA
         label="Google Play"

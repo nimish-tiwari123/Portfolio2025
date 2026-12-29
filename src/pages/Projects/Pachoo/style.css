@@ -1,3 +1,13 @@
+.pachoo-app-stores .primary-cta__icon path {
+  fill: #fff;
+}
+
+@media (hover: hover) {
+  .pachoo-app-stores .primary-cta:hover .primary-cta__icon path {
+    fill: #000;
+  }
+}
+
 .primary-pachoo-color {
   color: #F9BB30;
 }
